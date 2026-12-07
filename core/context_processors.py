@@ -46,3 +46,17 @@ def global_context(request):
 def csp_nonce(request):
     """Nonce de la requete (cf. core.middleware) : <script nonce="{{ csp_nonce }}">."""
     return {"csp_nonce": getattr(request, "csp_nonce", "")}
+
+
+def seo(request):
+    """Adresse de reference de la page (balise canonical, og:url, liens de partage).
+
+    Construite sur settings.SITE_URL et le chemin, sans le nom d'hote demande ni les
+    parametres (?utm_source=..., ?fbclid=...) : une seule adresse par page pour les
+    moteurs. Seul ?page=N (N > 1) est garde, chaque page de liste ayant son contenu.
+    """
+    canonical = settings.SITE_URL + request.path
+    page = request.GET.get("page", "")
+    if page.isdigit() and int(page) > 1:
+        canonical += f"?page={int(page)}"
+    return {"SITE_URL": settings.SITE_URL, "canonical_url": canonical}

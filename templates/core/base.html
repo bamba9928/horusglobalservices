@@ -1,18 +1,23 @@
 <!doctype html>
-{% load static %}
+{% load static seo %}
 <html lang="fr" class="scroll-smooth">
 <head>
   <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
 
-    {# SEO Global & Métadonnées — Horus Global Services #}
-    <title>{% block title %}Applications web Django sécurisées au Sénégal | Horus Global{% endblock %}</title>
-    <meta name="description" content="{% block description %}Applications métier sécurisées en Django pour l'assurance et les PME d'Afrique de l'Ouest : gestion, paiements Wave et Orange Money, audit de sécurité.{% endblock %}">
+    {% comment %} SEO Global & Métadonnées — Horus Global Services
+       Titre et description sont captures une fois puis reutilises par defaut pour
+       og:* et twitter:* (tag capture, core/templatetags/seo.py) : une page qui ne
+       definit que title/description a ainsi des apercus de partage a son nom. {% endcomment %}
+    {% capture page_title %}{% block title %}Applications web Django sécurisées au Sénégal | Horus Global{% endblock %}{% endcapture %}
+    {% capture page_description %}{% block description %}Applications métier sécurisées en Django pour l'assurance et les PME d'Afrique de l'Ouest : gestion, paiements Wave et Orange Money, audit de sécurité.{% endblock %}{% endcapture %}
+    <title>{{ page_title }}</title>
+    <meta name="description" content="{{ page_description }}">
     <meta name="author" content="Horus Global Services">
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="{% block robots %}index, follow{% endblock %}">
     <meta name="msvalidate.01" content="5A7026FF3A5B42258F0C8394DC3820BC" />
-    <link rel="canonical" href="{% block canonical %}{{ request.build_absolute_uri }}{% endblock %}">
+    <link rel="canonical" href="{% block canonical %}{{ canonical_url }}{% endblock %}">
     <meta name="theme-color" content="#08080a">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -28,26 +33,27 @@
 
     {# Open Graph / Facebook / LinkedIn #}
     <meta property="og:type" content="{% block og_type %}website{% endblock %}">
-    <meta property="og:url" content="{{ request.build_absolute_uri }}">
+    <meta property="og:url" content="{{ canonical_url }}">
     <meta property="og:site_name" content="Horus Global Services">
     <meta property="og:locale" content="fr_FR">
-    <meta property="og:title" content="{% block og_title %}Horus Global Services — Applications web Django fiables et sécurisées{% endblock %}">
-    <meta property="og:description" content="{% block og_description %}Je conçois, déploie et maintiens des applications métier sécurisées en Django pour l'assurance et les PME d'Afrique de l'Ouest : gestion, paiements Wave et Orange Money, audit de sécurité.{% endblock %}">
+    <meta property="og:title" content="{% block og_title %}{{ page_title }}{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}{{ page_description }}{% endblock %}">
     {% comment %} Image : Format recommandé 1200x630px — on sert le JPG (73 Ko) et non le
        PNG (1,8 Mo) : og:image et og:image:secure_url doivent designer le meme
        fichier, et certains scrapers rejettent les images trop lourdes. {% endcomment %}
-    <meta property="og:image" content="{% block og_image %}{{ request.scheme }}://{{ request.get_host }}{% static 'core/og-image.jpg' %}{% endblock %}">
-    <meta property="og:image:secure_url" content="{% block og_image_secure %}{{ request.scheme }}://{{ request.get_host }}{% static 'core/og-image.jpg' %}{% endblock %}">
+    <meta property="og:image" content="{% block og_image %}{{ SITE_URL }}{% static 'core/og-image.jpg' %}{% endblock %}">
+    <meta property="og:image:secure_url" content="{% block og_image_secure %}{{ SITE_URL }}{% static 'core/og-image.jpg' %}{% endblock %}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Présentation des services d'ingénierie logicielle de Horus Global Services">
 
     {# Twitter #}
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@HorusGlobal">
-    <meta name="twitter:title" content="{% block twitter_title %}Horus Global Services | Applications web Django, Rust & Go{% endblock %}">
-    <meta name="twitter:description" content="{% block twitter_description %}Applications métier sur mesure, APIs, DevOps et cybersécurité : du cadrage à la mise en production.{% endblock %}">
-    <meta name="twitter:image" content="{% block twitter_image %}{{ request.scheme }}://{{ request.get_host }}{% static 'core/og-image.jpg' %}{% endblock %}">
+    {# Compte X du site : celui de settings.X_URL (x.com/horuservices), pas @HorusGlobal #}
+    <meta name="twitter:site" content="@horuservices">
+    <meta name="twitter:title" content="{% block twitter_title %}{{ page_title }}{% endblock %}">
+    <meta name="twitter:description" content="{% block twitter_description %}{{ page_description }}{% endblock %}">
+    <meta name="twitter:image" content="{% block twitter_image %}{{ SITE_URL }}{% static 'core/og-image.jpg' %}{% endblock %}">
     <meta name="twitter:image:alt" content="Horus Global Services - Solutions Web">
 
   {% comment %} Polices auto-hebergees (variables, licence OFL : voir static/fonts/LICENSE-*).
@@ -84,9 +90,11 @@
       "@type": "ProfessionalService",
       "name": "Horus Global Services",
       "description": "Cabinet d'ingénierie logicielle spécialisé dans la conception d'applications web et mobiles. Nous développons des solutions cloud sur mesure et des architectures haute performance.",
-      "image": "{{ request.scheme }}://{{ request.get_host }}{% static 'core/og-image.jpg' %}",
-      "@id": "{{ request.scheme }}://{{ request.get_host }}/#organization",
-      "url": "{{ request.scheme }}://{{ request.get_host }}/",
+      "image": "{{ SITE_URL }}{% static 'core/og-image.jpg' %}",
+      "logo": "{{ SITE_URL }}{% static 'android-chrome-512x512.png' %}",
+      "@id": "{{ SITE_URL }}/#organization",
+      "url": "{{ SITE_URL }}/",
+      "founder": {"@id": "{{ SITE_URL }}/a-propos/#person"},
       "telephone": "+221 77 340 96 58",
       "priceRange": "$$$",
       "address": {
@@ -109,9 +117,10 @@
         "closes": "18:00"
       },
       "sameAs": [
-        "https://www.linkedin.com/in/horusglobalservices/",
-        "https://x.com/horuservices",
-        "https://github.com/bamba9928"
+        "{{ LINKEDIN_URL }}",
+        "{{ X_URL }}",
+        "{{ FACEBOOK_URL }}",
+        "{{ GITHUB_URL }}"
       ]
     }
     </script>

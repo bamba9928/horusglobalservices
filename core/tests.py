@@ -584,6 +584,151 @@ class SeoEndpointsTests(TestCase):
         self.assertNotContains(response, "Article brouillon")
 
 
+def _meta(html, attr, name):
+    """Valeur content d'une balise <meta attr="name" content="...">."""
+    match = re.search(r'<meta %s="%s" content="([^"]*)"' % (attr, re.escape(name)), html)
+    return match.group(1) if match else None
+
+
+def _json_ld(html):
+    return [
+        json.loads(block)
+        for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+    ]
+
+
+SITE = "https://horuservices.cloud"
+
+
+@override_settings(
+    SITE_URL=SITE,
+    ALLOWED_HOSTS=["testserver", "horuservices.cloud", "www.horuservices.cloud"],
+)
+class SeoMetadataTests(TestCase):
+    def test_www_redirects_permanently_to_the_main_domain(self):
+        response = self.client.get("/services/?utm_source=x", HTTP_HOST="www.horuservices.cloud")
+
+        self.assertEqual(response.status_code, 301)
+        self.assertEqual(response["Location"], SITE + "/services/?utm_source=x")
+
+    def test_main_domain_is_served_without_redirect(self):
+        response = self.client.get("/services/", HTTP_HOST="horuservices.cloud")
+
+        self.assertEqual(response.status_code, 200)
+
+    def test_canonical_and_og_url_ignore_host_and_tracking_parameters(self):
+        html = self.client.get("/services/?utm_source=x&fbclid=y").content.decode()
+
+        self.assertIn('<link rel="canonical" href="%s/services/">' % SITE, html)
+        self.assertEqual(_meta(html, "property", "og:url"), SITE + "/services/")
+        self.assertNotIn("testserver", html.split("</head>")[0])
+
+    def test_canonical_keeps_only_real_pagination(self):
+        from .context_processors import seo
+
+        factory = RequestFactory()
+        cases = {"2": "/blog/?page=2", "1": "/blog/", "abc": "/blog/", "": "/blog/"}
+        for page, expected in cases.items():
+            with self.subTest(page=page):
+                request = factory.get("/blog/", {"page": page, "utm_source": "x"})
+                self.assertEqual(seo(request)["canonical_url"], SITE + expected)
+
+    def test_share_tags_default_to_the_page_title_and_description(self):
+        """Avant : services, portfolio, contact... partageaient le titre de l'accueil."""
+        for name in ("services", "skills", "portfolio", "blog", "contact"):
+            with self.subTest(page=name):
+                html = self.client.get(reverse(name)).content.decode()
+                title = re.search(r"<title>(.*?)</title>", html, re.S).group(1)
+                description = _meta(html, "name", "description")
+
+                self.assertTrue(title and description)
+                self.assertEqual(_meta(html, "property", "og:title"), title)
+                self.assertEqual(_meta(html, "name", "twitter:title"), title)
+                self.assertEqual(_meta(html, "property", "og:description"), description)
+                self.assertEqual(_meta(html, "name", "twitter:description"), description)
+
+    def test_project_description_is_plain_text_on_one_line(self):
+        _make_project(
+            "assur",
+            title="Gestion assurance",
+            description="<h2>Gestion assurance auto</h2>\n<p>Devis, clients et\n\nvéhicules.</p>" + " mot" * 80,
+        )
+
+        html = self.client.get(reverse("project_detail", args=["assur"])).content.decode()
+        description = _meta(html, "name", "description")
+
+        self.assertTrue(description.startswith("Gestion assurance auto Devis, clients et véhicules."))
+        self.assertNotIn("<", description)
+        self.assertNotIn("\n", description)
+        self.assertLessEqual(len(description), 160)
+        self.assertEqual(_meta(html, "property", "og:title"), "Gestion assurance — Réalisation | Horus Global")
+
+    def test_article_author_is_the_person_of_the_about_page(self):
+        _make_article("publie", title="L'article publié")
+
+        article = _json_ld(self.client.get(reverse("article_detail", args=["publie"])).content.decode())
+        about = _json_ld(self.client.get(reverse("about")).content.decode())
+
+        posting = next(item for item in article if item["@type"] == "BlogPosting")
+        person = next(item for item in about if item["@type"] == "Person")
+        self.assertEqual(posting["headline"], "L'article publié")
+        self.assertEqual(posting["author"]["@type"], "Person")
+        self.assertEqual(posting["author"]["@id"], person["@id"])
+        self.assertEqual(posting["mainEntityOfPage"]["@id"], SITE + "/blog/publie/")
+        self.assertEqual(posting["publisher"]["@id"], SITE + "/#organization")
+        for field in ("datePublished", "dateModified"):
+            self.assertRegex(posting[field], r"[+-]\d\d:\d\d$")  # ISO 8601 complet
+
+    def test_structured_data_is_valid_json_with_fixed_urls(self):
+        _make_article("publie")
+        for url in (reverse("home"), reverse("about"), reverse("article_detail", args=["publie"])):
+            with self.subTest(url=url):
+                blocks = _json_ld(self.client.get(url).content.decode())
+                self.assertTrue(blocks)
+                self.assertNotIn("testserver", json.dumps(blocks))
+
+        organization = _json_ld(self.client.get(reverse("home")).content.decode())[0]
+        self.assertEqual(organization["@id"], SITE + "/#organization")
+        self.assertIn(settings.X_URL, organization["sameAs"])
+
+    def test_twitter_account_matches_the_x_profile(self):
+        html = self.client.get(reverse("home")).content.decode()
+
+        handle = _meta(html, "name", "twitter:site")
+        self.assertEqual(handle, "@" + settings.X_URL.rstrip("/").rsplit("/", 1)[1])
+
+    def test_search_results_and_404_are_not_indexed(self):
+        home = self.client.get(reverse("home")).content.decode()
+        search = self.client.get(reverse("search"), {"q": "django"}).content.decode()
+        missing = self.client.get("/cette-page-n-existe-pas/").content.decode()
+
+        self.assertEqual(_meta(home, "name", "robots"), "index, follow")
+        self.assertEqual(_meta(search, "name", "robots"), "noindex, follow")
+        self.assertEqual(_meta(missing, "name", "robots"), "noindex")
+
+
+@override_settings(SITE_URL=SITE)
+class LlmsTxtTests(TestCase):
+    def test_llms_txt_summarises_the_site_for_ai_assistants(self):
+        _make_article("publie", title="L'article publié", summary="<p>Résumé\n\nsur deux lignes</p>")
+        _make_article("brouillon", published=False, title="Article brouillon")
+        _make_project("alpha", title="Projet Alpha", description="Plateforme <b>Django</b> & Wave")
+        LegalPage.objects.create(title="cookies", slug="cookies", content="<p>Cookies</p>")
+
+        response = self.client.get("/llms.txt")
+        body = response.content.decode()
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response["Content-Type"], "text/plain; charset=utf-8")
+        self.assertTrue(body.startswith("# Horus Global Services\n"))
+        self.assertIn("- [L'article publié](%s/blog/publie/): Résumé sur deux lignes\n" % SITE, body)
+        self.assertIn("- [Projet Alpha](%s/portfolio/alpha/): Plateforme Django & Wave\n" % SITE, body)
+        self.assertIn("- [Politique des Cookies](%s/legal/cookies/)" % SITE, body)
+        self.assertNotIn("Article brouillon", body)
+        self.assertNotIn("&#x27;", body)
+        self.assertNotIn("&amp;", body)
+
+
 class ErrorPagesTests(TestCase):
     def test_custom_404_page(self):
         response = self.client.get("/cette-page-n-existe-pas/")

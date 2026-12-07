@@ -62,6 +62,12 @@ CSRF_TRUSTED_ORIGINS = env_csv(
     "https://horuservices.cloud,https://www.horuservices.cloud",
 )
 
+# Adresse publique de reference du site (sans / final). Sert aux balises canonical,
+# og:url, donnees structurees, llms.txt, et a la redirection www -> domaine principal
+# (core.middleware.CanonicalHostMiddleware) : sans elle, www.horuservices.cloud
+# servait un second site identique, que Bing avait indexe a la place du principal.
+SITE_URL = os.getenv("SITE_URL", "https://horuservices.cloud").rstrip("/")
+
 # ------------------------------------------------------------
 # Core Django
 # ------------------------------------------------------------
@@ -103,6 +109,7 @@ INSTALLED_APPS = [
 # ------------------------------------------------------------
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "core.middleware.CanonicalHostMiddleware",
     "core.middleware.ContentSecurityPolicyMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -129,6 +136,7 @@ TEMPLATES = [
                 "django.contrib.messages.context_processors.messages",
                 "core.context_processors.global_settings",
                 "core.context_processors.csp_nonce",
+                "core.context_processors.seo",
             ],
         },
     }

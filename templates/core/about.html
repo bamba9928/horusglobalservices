@@ -11,14 +11,16 @@
 {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": "{{ SITE_URL }}{% url 'about' %}#person",
   "name": "Bamba Dieng",
   "jobTitle": "Développeur Django & sécurité",
   "worksFor": {
     "@type": "Organization",
+    "@id": "{{ SITE_URL }}/#organization",
     "name": "Horus Global Services",
-    "url": "{{ request.scheme }}://{{ request.get_host }}{% url 'home' %}"
+    "url": "{{ SITE_URL }}{% url 'home' %}"
   },
-  "url": "{{ request.scheme }}://{{ request.get_host }}{% url 'about' %}",
+  "url": "{{ SITE_URL }}{% url 'about' %}",
   "knowsAbout": ["Python", "Django", "PostgreSQL", "Sécurité des applications web", "DevOps"]{% if GITHUB_URL %},
   "sameAs": ["{{ GITHUB_URL }}"]{% endif %}
 }

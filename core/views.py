@@ -1,3 +1,4 @@
+import html
 import logging
 
 from django.contrib.staticfiles import finders
@@ -9,6 +10,8 @@ from django.contrib import messages
 from django.core.mail import send_mail
 from django.conf import settings
 from django.core.paginator import Paginator
+from django.utils.html import strip_tags
+from django.utils.text import Truncator
 
 from django.db import models
 from .models import LegalPage, Article, Project
@@ -254,3 +257,37 @@ def robots_txt(request):
         "scheme": "https" if request.is_secure() else "http",
     })
     return HttpResponse(content, content_type="text/plain")
+
+
+def _one_line(text, limit):
+    """Texte brut sur une ligne (sans balises ni entites HTML), coupe a `limit` caracteres."""
+    plain = html.unescape(strip_tags(text or ""))
+    return Truncator(" ".join(plain.split())).chars(limit)
+
+
+def llms_txt(request):
+    """/llms.txt : presentation du site pour les assistants IA (format llmstxt.org).
+
+    Resume en Markdown des pages, realisations et articles, avec leurs adresses de
+    reference : un assistant (ChatGPT, Claude, Perplexity...) y trouve en une requete
+    ce que fait Horus Global Services, sans parcourir le HTML. Genere depuis la base :
+    un article ou un projet publie y apparait sans autre intervention.
+    """
+    site = settings.SITE_URL
+    context = {
+        "SITE_URL": site,
+        "articles": [
+            (a.title, site + a.get_absolute_url(), _one_line(a.summary, 200))
+            for a in Article.objects.filter(is_published=True).order_by("-created_at")
+        ],
+        "projects": [
+            (p.title, site + p.get_absolute_url(), _one_line(p.description, 200))
+            for p in Project.objects.all().order_by("-id")
+        ],
+        "legal_pages": [
+            (page.get_title_display(), site + reverse("legal_page", args=[page.slug]))
+            for page in LegalPage.objects.order_by("id")
+        ],
+    }
+    content = render_to_string("llms.txt", context)
+    return HttpResponse(content, content_type="text/plain; charset=utf-8")
