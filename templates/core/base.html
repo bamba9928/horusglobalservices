@@ -138,7 +138,8 @@
                     card:   '#141414',
                     border: '#262626',
                     muted:  '#a3a3a3',
-                    accent: '#d6a249',
+                    accent: '#e5e5e5',
+                    logo:   '#d6a249',
                   },
                   fontFamily: {
                     display: ['Plus Jakarta Sans', 'sans-serif'],
@@ -211,7 +212,7 @@
           --bg:         #0a0a0a;
           --fg:         #f5f5f5;
           --muted:      rgba(245,245,245,.70);
-          --accent:     #d6a249;
+          --accent:     #e5e5e5;
           --dark:       #0a0a0a;
           --section-py: 3rem;
           --container-px: 1rem;
@@ -479,12 +480,12 @@
         .platform-btn:active { transform: scale(.97); }
 
         /* Assur Manager — accent bleu */
-        .platform-btn--am { color: #f5e8cc; }
+        .platform-btn--am { color: #f5f5f5; }
         .platform-btn--am:hover,
         .platform-btn--am:focus-visible {
-          background: rgba(214,162,73,.16);
-          border-color: rgba(214,162,73,.45);
-          box-shadow: 0 10px 30px -18px rgba(214,162,73,.6);
+          background: rgba(229,229,229,.16);
+          border-color: rgba(229,229,229,.45);
+          box-shadow: 0 10px 30px -18px rgba(229,229,229,.6);
           color: #fff;
         }
 
@@ -492,9 +493,9 @@
         .platform-btn--ha { color: var(--accent); }
         .platform-btn--ha:hover,
         .platform-btn--ha:focus-visible {
-          background: rgba(214,162,73,.14);
-          border-color: rgba(214,162,73,.45);
-          box-shadow: 0 10px 30px -18px rgba(214,162,73,.5);
+          background: rgba(229,229,229,.14);
+          border-color: rgba(229,229,229,.45);
+          box-shadow: 0 10px 30px -18px rgba(229,229,229,.5);
           color: #fff;
         }
 
@@ -543,16 +544,16 @@
           transform: scale(0.95);
         }
         #burger-btn.active {
-          background: rgba(214,162,73,.10);
-          border-color: rgba(214,162,73,.22);
+          background: rgba(229,229,229,.10);
+          border-color: rgba(229,229,229,.22);
           box-shadow:
-            0 0 0 1px rgba(214,162,73,.10) inset,
-            0 0 18px rgba(214,162,73,.08);
+            0 0 0 1px rgba(229,229,229,.10) inset,
+            0 0 18px rgba(229,229,229,.08);
         }
 
         #burger-btn .burger-bar                { background: rgba(255,255,255,.75); }
-        #burger-btn .burger-bar:nth-child(3)   { background: rgba(214,162,73,.95); }
-        #burger-btn.active .burger-bar         { background: rgba(214,162,73,.95); }
+        #burger-btn .burger-bar:nth-child(3)   { background: rgba(229,229,229,.95); }
+        #burger-btn.active .burger-bar         { background: rgba(229,229,229,.95); }
 
         #mobile-menu {
           /* État fermé par défaut */
@@ -617,7 +618,7 @@
         #mobile-menu .nav-item-active {
           background: rgba(255,255,255,.06);
           border: 1px solid rgba(255,255,255,.12) !important;
-          box-shadow: 0 0 0 1px rgba(214,162,73,.12) inset;
+          box-shadow: 0 0 0 1px rgba(229,229,229,.12) inset;
         }
 
         /* Icônes */
@@ -633,10 +634,10 @@
           flex-shrink: 0;
         }
         #mobile-menu a:hover .nav-icon {
-          border-color: rgba(214,162,73,.22);
+          border-color: rgba(229,229,229,.22);
           box-shadow:
             0 12px 34px -22px rgba(0,0,0,.9),
-            0 0 0 1px rgba(214,162,73,.10) inset;
+            0 0 0 1px rgba(229,229,229,.10) inset;
         }
         #mobile-overlay {
           background: rgba(0,0,0,.72);
@@ -683,9 +684,9 @@
           background: linear-gradient(
             90deg,
             transparent,
-            rgba(214,162,73,.55),
-            rgba(214,162,73,.30),
-            rgba(184,87,46,.22),
+            rgba(229,229,229,.55),
+            rgba(229,229,229,.30),
+            rgba(229,229,229,.22),
             transparent
           );
         }
@@ -725,12 +726,12 @@
           background: rgba(255,255,255,.03);
         }
         ::-webkit-scrollbar-thumb {
-          background: linear-gradient(180deg, rgba(214,162,73,.28), rgba(255,255,255,.10));
+          background: linear-gradient(180deg, rgba(229,229,229,.28), rgba(255,255,255,.10));
           border: 1px solid rgba(255,255,255,.08);
           border-radius: 10px;
         }
         ::-webkit-scrollbar-thumb:hover {
-          background: linear-gradient(180deg, rgba(214,162,73,.45), rgba(255,255,255,.14));
+          background: linear-gradient(180deg, rgba(229,229,229,.45), rgba(255,255,255,.14));
         }
         img {
           max-width: 100%;
@@ -849,22 +850,22 @@
            garantissent le rendu correct meme si la CSS livree est plus
            ancienne. Valeurs identiques a celles du theme.
            ------------------------------------------------------------------- */
-        .text-accent { color: #d6a249; }
+        .text-accent { color: #e5e5e5; }
         .text-muted  { color: #a3a3a3; }
         .text-dark   { color: #0a0a0a; }
 
-        .bg-accent      { background-color: #d6a249; }
-        .bg-accent\/5   { background-color: rgba(214,162,73,.05); }
-        .bg-accent\/10  { background-color: rgba(214,162,73,.10); }
-        .bg-accent\/50  { background-color: rgba(214,162,73,.50); }
+        .bg-accent      { background-color: #e5e5e5; }
+        .bg-accent\/5   { background-color: rgba(229,229,229,.05); }
+        .bg-accent\/10  { background-color: rgba(229,229,229,.10); }
+        .bg-accent\/50  { background-color: rgba(229,229,229,.50); }
 
         .hover\:text-dark:hover           { color: #0a0a0a; }
         .focus\:text-dark:focus           { color: #0a0a0a; }
-        .hover\:border-accent\/30:hover   { border-color: rgba(214,162,73,.30); }
+        .hover\:border-accent\/30:hover   { border-color: rgba(229,229,229,.30); }
 
-        .group:hover .group-hover\:text-accent { color: #d6a249; }
+        .group:hover .group-hover\:text-accent { color: #e5e5e5; }
         .group:hover .group-hover\:text-dark   { color: #0a0a0a; }
-        .group:hover .group-hover\:bg-accent   { background-color: #d6a249; }
+        .group:hover .group-hover\:bg-accent   { background-color: #e5e5e5; }
       </style>
       {# Animation marquee #}
       <style nonce="{{ csp_nonce }}">
@@ -930,7 +931,7 @@
       {# GROUPE 1 #}
       <div class="flex items-center gap-6 sm:gap-10 px-4 sm:px-6">
         <div class="flex items-center gap-2.5">
-          <div class="p-1.5 bg-ocre-500/10 rounded-lg text-ocre-400">
+          <div class="p-1.5 bg-gray-300/10 rounded-lg text-gray-200">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
           </div>
           <div>
@@ -940,7 +941,7 @@
         </div>
         <div class="w-px h-6 bg-white/10 shrink-0"></div>
         <div class="flex items-center gap-2.5">
-          <div class="p-1.5 bg-ocre-500/10 rounded-lg text-ocre-400">
+          <div class="p-1.5 bg-gray-300/10 rounded-lg text-gray-200">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
           </div>
           <div>
@@ -950,7 +951,7 @@
         </div>
         <div class="w-px h-6 bg-white/10 shrink-0"></div>
         <div class="flex items-center gap-2.5">
-          <div class="p-1.5 bg-ocre-500/10 rounded-lg text-ocre-400">
+          <div class="p-1.5 bg-gray-300/10 rounded-lg text-gray-200">
             {% icon "python" "w-5 h-5" %}
           </div>
           <div>
@@ -960,7 +961,7 @@
         </div>
         <div class="w-px h-6 bg-white/10 shrink-0"></div>
         <div class="flex items-center gap-2.5">
-          <div class="p-1.5 bg-ocre-500/10 rounded-lg text-ocre-400">
+          <div class="p-1.5 bg-gray-300/10 rounded-lg text-gray-200">
             {% icon "django" "w-5 h-5" %}
           </div>
           <div>
@@ -970,7 +971,7 @@
         </div>
         <div class="w-px h-6 bg-white/10 shrink-0"></div>
         <div class="flex items-center gap-2.5">
-          <div class="p-1.5 bg-ocre-500/10 rounded-lg text-ocre-400">
+          <div class="p-1.5 bg-gray-300/10 rounded-lg text-gray-200">
             {% icon "webhook" "w-5 h-5" %}
           </div>
           <div>
@@ -980,7 +981,7 @@
         </div>
         <div class="w-px h-6 bg-white/10 shrink-0"></div>
         <div class="flex items-center gap-2.5">
-          <div class="p-1.5 bg-ocre-400/10 rounded-lg text-ocre-300">
+          <div class="p-1.5 bg-gray-200/10 rounded-lg text-gray-100">
             {% icon "postgresql" "w-5 h-5" %}
           </div>
           <div>
@@ -990,7 +991,7 @@
         </div>
         <div class="w-px h-6 bg-white/10 shrink-0"></div>
         <div class="flex items-center gap-2.5">
-          <div class="p-1.5 bg-ocre-500/10 rounded-lg text-ocre-400">
+          <div class="p-1.5 bg-gray-300/10 rounded-lg text-gray-200">
             {% icon "docker" "w-5 h-5" %}
           </div>
           <div>
@@ -1006,7 +1007,7 @@
          d'ecran enonce toute la liste deux fois. {% endcomment %}
       <div class="flex items-center gap-6 sm:gap-10 px-4 sm:px-6" aria-hidden="true">
         <div class="flex items-center gap-2.5">
-          <div class="p-1.5 bg-ocre-500/10 rounded-lg text-ocre-400">
+          <div class="p-1.5 bg-gray-300/10 rounded-lg text-gray-200">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
           </div>
           <div>
@@ -1016,7 +1017,7 @@
         </div>
         <div class="w-px h-6 bg-white/10 shrink-0"></div>
         <div class="flex items-center gap-2.5">
-          <div class="p-1.5 bg-ocre-500/10 rounded-lg text-ocre-400">
+          <div class="p-1.5 bg-gray-300/10 rounded-lg text-gray-200">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
           </div>
           <div>
@@ -1026,7 +1027,7 @@
         </div>
         <div class="w-px h-6 bg-white/10 shrink-0"></div>
         <div class="flex items-center gap-2.5">
-          <div class="p-1.5 bg-ocre-500/10 rounded-lg text-ocre-400">
+          <div class="p-1.5 bg-gray-300/10 rounded-lg text-gray-200">
             {% icon "python" "w-5 h-5" %}
           </div>
           <div>
@@ -1036,7 +1037,7 @@
         </div>
         <div class="w-px h-6 bg-white/10 shrink-0"></div>
         <div class="flex items-center gap-2.5">
-          <div class="p-1.5 bg-ocre-500/10 rounded-lg text-ocre-400">
+          <div class="p-1.5 bg-gray-300/10 rounded-lg text-gray-200">
             {% icon "django" "w-5 h-5" %}
           </div>
           <div>
@@ -1046,7 +1047,7 @@
         </div>
         <div class="w-px h-6 bg-white/10 shrink-0"></div>
         <div class="flex items-center gap-2.5">
-          <div class="p-1.5 bg-ocre-500/10 rounded-lg text-ocre-400">
+          <div class="p-1.5 bg-gray-300/10 rounded-lg text-gray-200">
             {% icon "webhook" "w-5 h-5" %}
           </div>
           <div>
@@ -1056,7 +1057,7 @@
         </div>
         <div class="w-px h-6 bg-white/10 shrink-0"></div>
         <div class="flex items-center gap-2.5">
-          <div class="p-1.5 bg-ocre-400/10 rounded-lg text-ocre-300">
+          <div class="p-1.5 bg-gray-200/10 rounded-lg text-gray-100">
             {% icon "postgresql" "w-5 h-5" %}
           </div>
           <div>
@@ -1066,7 +1067,7 @@
         </div>
         <div class="w-px h-6 bg-white/10 shrink-0"></div>
         <div class="flex items-center gap-2.5">
-          <div class="p-1.5 bg-ocre-500/10 rounded-lg text-ocre-400">
+          <div class="p-1.5 bg-gray-300/10 rounded-lg text-gray-200">
             {% icon "docker" "w-5 h-5" %}
           </div>
           <div>
@@ -1093,7 +1094,7 @@
       <span
       class="site-logo-mark w-12 h-12 md:w-14 md:h-14 rounded-xl flex items-center justify-center
              group-hover:scale-105 transition-transform duration-200
-             shadow-lg shadow-accent/20 overflow-hidden"
+             shadow-lg shadow-logo/20 overflow-hidden"
       aria-hidden="true">
       <img
         src="{% static 'img/horus-logo-mark-160.webp' %}"
@@ -1348,7 +1349,7 @@
          class="flex items-center justify-center gap-3 w-full py-3.5 px-6 text-[15px] font-display font-bold
                 text-dark bg-accent rounded-xl text-center shadow-lg shadow-black/40
                 hover:-translate-y-0.5
-                hover:shadow-[0_18px_50px_-25px_rgba(214,162,73,0.45)]
+                hover:shadow-[0_18px_50px_-25px_rgba(229,229,229,0.45)]
                 hover:ring-1 hover:ring-accent/40
                 focus:outline-none focus:ring-2 focus:ring-accent/50 focus:ring-offset-2 focus:ring-offset-[#0a0a0a]
                 active:translate-y-0 active:scale-95 transition-all">
@@ -1442,7 +1443,7 @@
                     {% if message.tags == 'success' %} bg-green-950/30 border-l-4 border-l-green-500
                     {% elif message.tags == 'error' %}  bg-red-950/30 border-l-4 border-l-red-500
                     {% elif message.tags == 'warning' %}bg-yellow-950/30 border-l-4 border-l-yellow-500
-                    {% else %}                          bg-[#1c1c1c]/80 border-l-4 border-l-ocre-500 {% endif %}">
+                    {% else %}                          bg-[#1c1c1c]/80 border-l-4 border-l-gray-300 {% endif %}">
           <div class="shrink-0 mt-0.5">
             {% if message.tags == 'success' %}
               <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
@@ -1451,7 +1452,7 @@
             {% elif message.tags == 'warning' %}
               <svg class="w-5 h-5 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
             {% else %}
-              <svg class="w-5 h-5 text-ocre-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              <svg class="w-5 h-5 text-gray-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
             {% endif %}
           </div>
           <div class="flex-1">
@@ -1505,14 +1506,14 @@
             </svg>
           </a>
           <a href="{{ LINKEDIN_URL }}" target="_blank" rel="noopener noreferrer"
-             class="w-10 h-10 rounded-full bg-white/5 border border-white/5 flex items-center justify-center text-gray-400 hover:text-ocre-400 hover:bg-ocre-600/20 hover:border-ocre-500/50 transition-all"
+             class="w-10 h-10 rounded-full bg-white/5 border border-white/5 flex items-center justify-center text-gray-400 hover:text-gray-200 hover:bg-gray-400/20 hover:border-gray-300/50 transition-all"
              aria-label="LinkedIn">
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
             </svg>
           </a>
           <a href="{{ FACEBOOK_URL }}" target="_blank" rel="noopener noreferrer"
-             class="w-10 h-10 rounded-full bg-white/5 border border-white/5 flex items-center justify-center text-gray-400 hover:text-ocre-500 hover:bg-ocre-600/20 hover:border-ocre-500/50 transition-all"
+             class="w-10 h-10 rounded-full bg-white/5 border border-white/5 flex items-center justify-center text-gray-400 hover:text-gray-300 hover:bg-gray-400/20 hover:border-gray-300/50 transition-all"
              aria-label="Facebook">
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.791-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
@@ -1556,15 +1557,15 @@
             </div>
           </a>
           <a href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener noreferrer"
-             class="flex flex-col md:flex-row items-center md:items-start gap-4 p-4 rounded-2xl bg-white/5 border border-white/5 hover:border-green-500/30 hover:bg-green-500/5 transition-all group no-underline">
-            <div class="w-10 h-10 rounded-full bg-green-500/10 text-green-500 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+             class="flex flex-col md:flex-row items-center md:items-start gap-4 p-4 rounded-2xl bg-white/5 border border-white/5 hover:border-white/20 hover:bg-white/[0.07] transition-all group no-underline">
+            <div class="w-10 h-10 rounded-full bg-white/5 text-gray-200 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
               <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
               </svg>
             </div>
             <div class="text-center md:text-left">
               <span class="block text-xs text-gray-400 mb-0.5">WhatsApp</span>
-              <span class="block text-sm font-bold text-white group-hover:text-green-400 transition-colors">+221 77 340 96 58</span>
+              <span class="block text-sm font-bold text-white group-hover:text-gray-300 transition-colors">+221 77 340 96 58</span>
             </div>
           </a>
         </div>
@@ -1780,7 +1781,7 @@
         <p class="text-sm text-gray-300 leading-relaxed">
           Nous utilisons des cookies pour mesurer l'audience et améliorer votre expérience.
           En cliquant <strong class="text-white">Accepter</strong>, vous consentez à l'utilisation de cookies analytiques.
-          <a href="{% url 'legal_page' 'cookies' %}" class="text-ocre-400 hover:underline">En savoir plus</a>
+          <a href="{% url 'legal_page' 'cookies' %}" class="text-gray-200 hover:underline">En savoir plus</a>
         </p>
       </div>
       <div class="flex items-center gap-3 shrink-0">
@@ -1789,7 +1790,7 @@
           Refuser
         </button>
         <button id="cookie-accept"
-                class="px-5 py-2.5 rounded-xl bg-ocre-400 text-sm font-semibold text-dark hover:bg-ocre-300 transition-colors shadow-lg shadow-ocre-500/20">
+                class="px-5 py-2.5 rounded-xl bg-gray-200 text-sm font-semibold text-dark hover:bg-gray-100 transition-colors shadow-lg shadow-gray-300/20">
           Accepter
         </button>
       </div>

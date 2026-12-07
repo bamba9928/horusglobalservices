@@ -17,20 +17,20 @@
         {# --- COLONNE GAUCHE : INFOS & CONTEXTE --- #}
         <div class="lg:col-span-5 space-y-12">
             <div class="animate-fade-down">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ocre-500/10 border border-ocre-500/20 text-ocre-400 text-xs font-bold uppercase tracking-wide mb-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gray-300/10 border border-gray-300/20 text-gray-200 text-xs font-bold uppercase tracking-wide mb-6">
                     <span class="relative flex h-2 w-2 mr-1">
-                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-ocre-400 opacity-75"></span>
-                      <span class="relative inline-flex rounded-full h-2 w-2 bg-ocre-500"></span>
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gray-200 opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-2 w-2 bg-gray-300"></span>
                     </span>
                     Réponse sous 24h
                 </div>
                 <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-6 font-display leading-tight">
                     {% if is_audit_request %}
                         Optimisez vos <br>
-                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-terre-400 to-ocre-400">performances.</span>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400">performances.</span>
                     {% else %}
                         Parlons de votre <br>
-                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-ocre-400 to-ocre-400">futur projet.</span>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400">futur projet.</span>
                     {% endif %}
                 </h1>
                 <p class="text-gray-400 text-lg leading-relaxed">
@@ -49,17 +49,17 @@
                     </div>
                     <div>
                         <span class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-0.5">Email</span>
-                        <span class="text-white font-medium group-hover:text-ocre-400 transition-colors">{{ PUBLIC_EMAIL|default:'contact@horus-assur.digital' }}</span>
+                        <span class="text-white font-medium group-hover:text-gray-200 transition-colors">{{ PUBLIC_EMAIL|default:'contact@horus-assur.digital' }}</span>
                     </div>
                 </a>
 
-                <a href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/5 hover:bg-emerald-500/10 hover:border-emerald-500/20 transition-all">
-                    <div class="w-12 h-12 rounded-xl bg-[#141414] flex items-center justify-center text-emerald-500 border border-white/10 group-hover:scale-110 transition-transform">
+                <a href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/5 hover:bg-white/10 hover:border-white/20 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-[#141414] flex items-center justify-center text-gray-200 border border-white/10 group-hover:scale-110 transition-transform">
                         <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
                     </div>
                     <div>
                         <span class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-0.5">WhatsApp</span>
-                        <span class="text-white font-medium group-hover:text-emerald-400 transition-colors">Chat direct</span>
+                        <span class="text-white font-medium group-hover:text-gray-300 transition-colors">Chat direct</span>
                     </div>
                 </a>
             </div>
@@ -68,15 +68,15 @@
                 <h3 class="text-white font-bold mb-4">Questions fréquentes</h3>
                 <ul class="space-y-3">
                     <li class="flex gap-3 text-sm text-gray-400">
-                        <span class="text-ocre-500 font-bold">01.</span>
+                        <span class="text-gray-300 font-bold">01.</span>
                         <span>Le devis est-il gratuit ? <span class="text-white">Oui, 100% gratuit.</span></span>
                     </li>
                     <li class="flex gap-3 text-sm text-gray-400">
-                        <span class="text-ocre-500 font-bold">02.</span>
+                        <span class="text-gray-300 font-bold">02.</span>
                         <span>Quels sont les délais ? <span class="text-white">Réponse sous 24h ouvrées.</span></span>
                     </li>
                     <li class="flex gap-3 text-sm text-gray-400">
-                        <span class="text-ocre-500 font-bold">03.</span>
+                        <span class="text-gray-300 font-bold">03.</span>
                         <span>Projets internationaux ? <span class="text-white">Oui, nous travaillons à distance.</span></span>
                     </li>
                 </ul>
@@ -103,10 +103,10 @@
                     {% endif %}
 
                     {% if is_audit_request %}
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-terre-500/10 border border-terre-500/20 text-terre-300 text-xs font-semibold mb-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gray-300/10 border border-gray-300/20 text-gray-100 text-xs font-semibold mb-4">
                             <span class="relative flex h-2 w-2">
-                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-terre-400 opacity-75"></span>
-                                <span class="relative inline-flex rounded-full h-2 w-2 bg-terre-500"></span>
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gray-200 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-gray-300"></span>
                             </span>
                             <span>Mode audit prioritaire activé</span>
                         </div>
@@ -125,7 +125,7 @@
                     <div>
                         <label for="{{ form.name.id_for_label }}" class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2 ml-1">Nom Complet</label>
                         <input type="text" name="{{ form.name.name }}" id="{{ form.name.id_for_label }}"
-                               class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:border-ocre-500 focus:ring-1 focus:ring-ocre-500 transition-all outline-none"
+                               class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:border-gray-300 focus:ring-1 focus:ring-gray-300 transition-all outline-none"
                                placeholder="Ex: Moussa Diop"
                                value="{{ form.name.value|default:'' }}" required>
                         {% if form.name.errors %}
@@ -138,7 +138,7 @@
                         <div>
                             <label for="{{ form.email.id_for_label }}" class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2 ml-1">Email professionnel</label>
                             <input type="email" name="{{ form.email.name }}" id="{{ form.email.id_for_label }}"
-                                   class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:border-ocre-500 focus:ring-1 focus:ring-ocre-500 transition-all outline-none"
+                                   class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:border-gray-300 focus:ring-1 focus:ring-gray-300 transition-all outline-none"
                                    placeholder="contact@exemple.com"
                                    value="{{ form.email.value|default:'' }}" required>
                             {% if form.email.errors %}
@@ -150,7 +150,7 @@
                         <div>
                             <label for="{{ form.phone.id_for_label }}" class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2 ml-1">Téléphone</label>
                             <input type="tel" name="{{ form.phone.name }}" id="{{ form.phone.id_for_label }}"
-                                   class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:border-ocre-500 focus:ring-1 focus:ring-ocre-500 transition-all outline-none"
+                                   class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:border-gray-300 focus:ring-1 focus:ring-gray-300 transition-all outline-none"
                                    placeholder="+221 ..."
                                    value="{{ form.phone.value|default:'' }}">
                             {% if form.phone.errors %}
@@ -163,7 +163,7 @@
                     <div>
                         <label for="{{ form.message.id_for_label }}" class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2 ml-1">Détails du projet</label>
                         <textarea name="{{ form.message.name }}" id="{{ form.message.id_for_label }}" rows="5"
-                                  class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:border-ocre-500 focus:ring-1 focus:ring-ocre-500 transition-all outline-none resize-none"
+                                  class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:border-gray-300 focus:ring-1 focus:ring-gray-300 transition-all outline-none resize-none"
                                   placeholder="Décrivez votre besoin : type de site, fonctionnalités, budget estimé..."
                                   required>{{ form.message.value|default:'' }}</textarea>
                         {% if form.message.errors %}
@@ -175,7 +175,7 @@
                         <div class="cf-turnstile" data-sitekey="{{ form.turnstile_site_key }}" data-theme="dark" data-language="fr"></div>
                     {% endif %}
 
-                    <button type="submit" class="w-full py-4 {% if is_audit_request %}bg-terre-500 hover:bg-terre-600 text-white{% else %}bg-white hover:bg-ocre-400 text-black{% endif %} font-bold text-lg rounded-xl transition-all transform hover:-translate-y-1 shadow-lg flex items-center justify-center gap-3">
+                    <button type="submit" class="w-full py-4 {% if is_audit_request %}bg-gray-300 hover:bg-gray-400 text-white{% else %}bg-white hover:bg-gray-200 text-black{% endif %} font-bold text-lg rounded-xl transition-all transform hover:-translate-y-1 shadow-lg flex items-center justify-center gap-3">
                         <span>{% if is_audit_request %}Lancer l'audit prioritaire{% else %}Envoyer ma demande{% endif %}</span>
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                     </button>

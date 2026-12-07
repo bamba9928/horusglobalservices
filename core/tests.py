@@ -1539,3 +1539,19 @@ class DarkThemeAndIconsTests(TestCase):
             for path in [*_template_files(), Path(settings.BASE_DIR) / "static" / "src" / "input.css"]:
                 with self.subTest(couleur=old, fichier=path.name):
                     self.assertNotIn(old, path.read_text(encoding="utf-8"))
+
+    def test_only_the_logo_keeps_the_gold(self):
+        """Blanc et gris partout ; l'or (#d6a249) ne sert plus qu'au halo du logo."""
+        source = (Path(settings.BASE_DIR) / "static" / "src" / "input.css").read_text(encoding="utf-8")
+        gold = re.compile(r"\b(?:ocre|terre)-\d|rgba\((?:214, ?162, ?73|184, ?87, ?46),|#25D366", re.I)
+
+        self.assertIn("--color-accent: #e5e5e5;", source)
+        self.assertIn("--color-logo:   #d6a249;", source)
+        self.assertEqual(source.count("#d6a249"), 1)
+        for path in [*_template_files(), Path(settings.BASE_DIR) / "static" / "src" / "input.css"]:
+            with self.subTest(fichier=path.name):
+                self.assertEqual(gold.findall(path.read_text(encoding="utf-8")), [])
+
+        html = self.client.get(reverse("home")).content.decode()
+        self.assertIn("shadow-logo/20", html)
+        self.assertNotIn("#d6a249", html)  # l'or vient de la CSS (shadow-logo), pas de la page
