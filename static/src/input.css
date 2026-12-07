@@ -76,7 +76,11 @@
 .prose figure.image-style-align-right { float: right; margin: .5rem 0 1rem 1.5rem; }
 .prose figure.image-style-align-center { margin-left: auto; margin-right: auto; }
 
-.prose figure.table { margin: 1.5rem 0; overflow-x: auto; }
+/* display: block obligatoire : Tailwind genere l'utilitaire .table { display: table } (le mot
+   apparait dans les templates), qui s'appliquait aussi a <figure class="table"> de CKEditor.
+   overflow-x est ignore sur une boite "table" : le tableau elargissait alors toute la page
+   sur telephone au lieu de defiler seul. */
+.prose figure.table { display: block; margin: 1.5rem 0; overflow-x: auto; }
 .prose figure.table table { width: 100%; border-collapse: collapse; }
 .prose figure.table th, .prose figure.table td { padding: .5rem .75rem; border: 1px solid rgb(255 255 255 / .15); }
 .prose figure.table th { font-weight: 700; background: rgb(255 255 255 / .05); }

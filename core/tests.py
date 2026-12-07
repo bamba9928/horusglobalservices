@@ -1264,6 +1264,26 @@ class ArticleTypographyTests(TestCase):
 
         self.assertRegex(html, r'class="prose prose-invert[^"]*"')
 
+    def test_ckeditor_tables_scroll_instead_of_widening_the_page(self):
+        # L'utilitaire Tailwind .table { display: table } s'appliquait a <figure class="table"> :
+        # overflow-x etait alors ignore et le tableau elargissait la page sur telephone.
+        css = Path(settings.BASE_DIR, "static", "css", "output.css").read_text(encoding="utf-8")
+
+        rule = re.search(r"\.prose figure\.table\{([^}]*)\}", css)
+        self.assertIsNotNone(rule)
+        self.assertIn("display:block", rule.group(1))
+        self.assertIn("overflow-x:auto", rule.group(1))
+
+    def test_legal_pages_have_their_own_title_and_description(self):
+        LegalPage.objects.create(title="confidentialite", slug="confidentialite", content="<p>Texte</p>")
+
+        html = self.client.get(reverse("legal_page", args=["confidentialite"])).content.decode()
+
+        self.assertIn("<title>Politique de Confidentialité | Horus Global</title>", html)
+        self.assertRegex(html, r'<meta name="description" content="Politique de Confidentialité du site')
+        self.assertIn('content="Politique de Confidentialité · Horus Global Services"', html)
+        self.assertNotIn("Applications web Django sécurisées au Sénégal | Horus Global</title>", html)
+
     def test_article_page_keeps_the_dark_variant_and_blockquote_styling(self):
         _make_article("a", content="<blockquote><p>Citation</p></blockquote>")
 
