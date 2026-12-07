@@ -20,10 +20,10 @@ export default {
         xs: "475px",
       },
       colors: {
-        dark: "#16120e",
-        card: "#1f1a15",
-        border: "#2e271f",
-        muted: "#b3a898",
+        dark: "#0a0a0a",
+        card: "#141414",
+        border: "#262626",
+        muted: "#a3a3a3",
         accent: "#d6a249",
       },
       fontFamily: {

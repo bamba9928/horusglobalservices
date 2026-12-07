@@ -21,31 +21,28 @@
 @theme {
   --breakpoint-xs: 475px;
 
-  /* Palette « ocre » (2026-12) : un sombre chaud et une seule couleur de marque,
-     l'or du logo, a la place du noir bleute et des accents bleu / violet / vert /
-     cyan qui donnaient au site un air de modele « tech ». Le vert, le rouge et le
-     jaune ne servent plus qu'aux messages (succes, erreur, alerte) et a WhatsApp. */
-  --color-dark:   #16120e;
-  --color-card:   #1f1a15;
-  --color-border: #2e271f;
-  --color-muted:  #b3a898;
+  /* Mode sombre « noir » (2026-12) : fond noir profond, texte blanc ou gris neutre
+     (ni brun, ni bleute). L'or du logo reste la seule couleur de marque (boutons,
+     liens, icones). Le vert, le rouge et le jaune ne servent qu'aux messages
+     (succes, erreur, alerte) et a WhatsApp. */
+  --color-dark:   #0a0a0a;
+  --color-card:   #141414;
+  --color-border: #262626;
+  --color-muted:  #a3a3a3;
   --color-accent: #d6a249;   /* = ocre-400 */
 
-  /* Blanc chaud : text-white, bg-white/5, border-white/10... tirent vers le creme. */
-  --color-white: #f7f2ea;
-
-  /* Gris chauds : remplacent les gris bleutes de Tailwind (text-gray-400, etc.). */
-  --color-gray-50:  #faf8f5;
-  --color-gray-100: #f3efe9;
-  --color-gray-200: #e6e0d7;
-  --color-gray-300: #d2cabe;
-  --color-gray-400: #b3a898;
-  --color-gray-500: #8f8475;
-  --color-gray-600: #6e6458;
-  --color-gray-700: #51493f;
-  --color-gray-800: #37312a;
-  --color-gray-900: #231e19;
-  --color-gray-950: #15110d;
+  /* Gris neutres (rampe « neutral ») : remplacent les gris bleutes de Tailwind. */
+  --color-gray-50:  #fafafa;
+  --color-gray-100: #f5f5f5;
+  --color-gray-200: #e5e5e5;
+  --color-gray-300: #d4d4d4;
+  --color-gray-400: #a3a3a3;
+  --color-gray-500: #737373;
+  --color-gray-600: #525252;
+  --color-gray-700: #404040;
+  --color-gray-800: #262626;
+  --color-gray-900: #171717;
+  --color-gray-950: #0a0a0a;
 
   /* Ocre (or du logo) : couleur de marque, pour liens, boutons, titres de section. */
   --color-ocre-50:  #fbf6ec;
@@ -114,7 +111,7 @@
 .prose figure.image > img { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: 1rem; }
 .prose figure.image > figcaption {
   display: table-caption; caption-side: bottom; padding-top: .5rem;
-  font-size: .875rem; text-align: center; color: #b3a898;
+  font-size: .875rem; text-align: center; color: #a3a3a3;
 }
 .prose figure.image_resized { display: block; box-sizing: border-box; max-width: 100%; }
 .prose figure.image_resized > img { width: 100%; }
@@ -133,9 +130,9 @@
 
 .prose pre:has(> code[class*="language-"]) {
   overflow-x: auto; margin: 1.5rem 0; padding: 1rem 1.25rem;
-  background: #1f1a15; border: 1px solid rgb(255 255 255 / .1); border-radius: 1rem;
+  background: #141414; border: 1px solid rgb(255 255 255 / .1); border-radius: 1rem;
 }
 .prose pre > code[class*="language-"] {
-  display: block; padding: 0; background: none; color: #ece6dc; white-space: pre;
+  display: block; padding: 0; background: none; color: #e5e5e5; white-space: pre;
   font: .875rem/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }

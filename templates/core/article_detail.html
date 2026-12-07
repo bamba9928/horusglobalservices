@@ -1,19 +1,20 @@
 {% extends 'core/base.html' %}
+{% load icons %}
 {% load static %}
 
-{% block title %}{{ article.title }} — Blog Horus{% endblock %}
-{% block description %}{{ article.summary|truncatechars:160 }}{% endblock %}
+{% block title %}{{ article.title|sans_emoji }} — Blog Horus{% endblock %}
+{% block description %}{{ article.summary|sans_emoji|truncatechars:160 }}{% endblock %}
 
 {# Open Graph — type article #}
 {% block og_type %}article{% endblock %}
-{% block og_title %}{{ article.title }}{% endblock %}
-{% block og_description %}{{ article.summary|truncatechars:200 }}{% endblock %}
+{% block og_title %}{{ article.title|sans_emoji }}{% endblock %}
+{% block og_description %}{{ article.summary|sans_emoji|truncatechars:200 }}{% endblock %}
 {% block og_image %}{% if article.image %}{{ SITE_URL }}{{ article.image.url }}{% else %}{{ SITE_URL }}{% static 'core/og-image.png' %}{% endif %}{% endblock %}
 {% block og_image_secure %}{% if article.image %}{{ SITE_URL }}{{ article.image.url }}{% else %}{{ SITE_URL }}{% static 'core/og-image.jpg' %}{% endif %}{% endblock %}
 
 {# Twitter Card — meta spécifiques à l'article #}
-{% block twitter_title %}{{ article.title }}{% endblock %}
-{% block twitter_description %}{{ article.summary|truncatechars:200 }}{% endblock %}
+{% block twitter_title %}{{ article.title|sans_emoji }}{% endblock %}
+{% block twitter_description %}{{ article.summary|sans_emoji|truncatechars:200 }}{% endblock %}
 {% block twitter_image %}{% if article.image %}{{ SITE_URL }}{{ article.image.url }}{% else %}{{ SITE_URL }}{% static 'core/og-image.jpg' %}{% endif %}{% endblock %}
 
 {# Meta article OG + JSON-LD BlogPosting #}
@@ -26,8 +27,8 @@
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "{{ article.title|escapejs }}",
-  "description": "{{ article.summary|truncatechars:200|escapejs }}",
+  "headline": "{{ article.title|sans_emoji|escapejs }}",
+  "description": "{{ article.summary|sans_emoji|truncatechars:200|escapejs }}",
   {% if article.image %}"image": "{{ SITE_URL }}{{ article.image.url }}",{% endif %}
   "datePublished": "{{ article.created_at|date:'c' }}",
   "dateModified": "{{ article.updated_at|date:'c' }}",
@@ -57,9 +58,9 @@
 
 {% block content %}
 {# --- FOND D'AMBIANCE --- #}
-<div class="fixed inset-0 -z-10 bg-[#16120e]">
-    <div class="absolute top-0 inset-x-0 h-[500px] bg-gradient-to-b from-[#1f1a15] to-transparent"></div>
-    <div class="absolute top-[-10%] left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-ocre-500/5 blur-[120px] rounded-full pointer-events-none"></div>
+<div class="fixed inset-0 -z-10 bg-[#0a0a0a]">
+    <div class="absolute top-0 inset-x-0 h-[500px] bg-gradient-to-b from-[#141414] to-transparent"></div>
+    <div class="absolute top-[-10%] left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-white/[0.03] blur-[120px] rounded-full pointer-events-none"></div>
 </div>
 
 <article class="relative pt-24 pb-24 px-6 md:px-12">
@@ -78,7 +79,7 @@
         </div>
 
         <h1 class="text-4xl md:text-6xl font-extrabold text-white leading-tight mb-8 font-display animate-fade-down" style="animation-delay: 100ms;">
-            {{ article.title }}
+            {{ article.title|sans_emoji }}
         </h1>
 
         <div class="flex flex-wrap items-center justify-center gap-6 text-sm text-gray-400 animate-fade-down" style="animation-delay: 200ms;">
@@ -100,8 +101,8 @@
     {% if article.image %}
     <div class="max-w-5xl mx-auto mb-16 animate-fade-down" style="animation-delay: 300ms;">
         <div class="relative w-full aspect-video md:aspect-[21/9] rounded-3xl overflow-hidden border border-white/10 shadow-2xl shadow-black/50 group">
-            <img src="{{ article.image.url }}" alt="{{ article.title }}" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105">
-            <div class="absolute inset-0 bg-gradient-to-t from-[#16120e] via-transparent to-transparent opacity-40"></div>
+            <img src="{{ article.image.url }}" alt="{{ article.title|sans_emoji }}" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent opacity-40"></div>
         </div>
     </div>
     {% endif %}
@@ -114,26 +115,26 @@
                     prose-a:text-ocre-400 prose-a:no-underline hover:prose-a:underline
                     prose-strong:text-white prose-strong:font-bold
                     prose-code:text-ocre-400 prose-code:bg-white/5 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:before:content-none prose-code:after:content-none
-                    prose-pre:bg-[#1f1a15] prose-pre:border prose-pre:border-white/10 prose-pre:rounded-2xl
+                    prose-pre:bg-[#141414] prose-pre:border prose-pre:border-white/10 prose-pre:rounded-2xl
                     prose-li:text-gray-300
                     prose-blockquote:not-italic prose-blockquote:font-normal prose-blockquote:border-white/15 prose-blockquote:text-gray-300
                     prose-img:rounded-2xl prose-img:border prose-img:border-white/5">
 
-            {{ article.content|safe }}
+            {{ article.content|sans_emoji|safe }}
 
         </div>
 
         <div class="my-16 h-px w-full bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
 
         {# --- BOX AUTEUR & ACTION --- #}
-        <div class="bg-[#1f1a15] border border-white/5 rounded-3xl p-8 md:p-10 flex flex-col md:flex-row items-center gap-8 text-center md:text-left">
+        <div class="bg-[#141414] border border-white/5 rounded-3xl p-8 md:p-10 flex flex-col md:flex-row items-center gap-8 text-center md:text-left">
             <div class="shrink-0 relative">
                 <div class="w-20 h-20 rounded-full bg-gradient-to-br from-ocre-400 to-terre-500 p-1 shadow-lg shadow-ocre-500/20">
-                    <div class="w-full h-full rounded-full bg-[#1f1a15] flex items-center justify-center text-2xl font-bold text-white font-display">
+                    <div class="w-full h-full rounded-full bg-[#141414] flex items-center justify-center text-2xl font-bold text-white font-display">
                         H
                     </div>
                 </div>
-                <div class="absolute bottom-0 right-0 bg-ocre-500 w-5 h-5 rounded-full border-4 border-[#1f1a15]"></div>
+                <div class="absolute bottom-0 right-0 bg-ocre-500 w-5 h-5 rounded-full border-4 border-[#141414]"></div>
             </div>
 
             <div class="flex-grow space-y-3">
@@ -171,7 +172,7 @@
                 </a>
 
                 {# Twitter / X #}
-                <a href="https://twitter.com/intent/tweet?url={{ canonical_url }}&text={{ article.title|urlencode }}"
+                <a href="https://twitter.com/intent/tweet?url={{ canonical_url }}&text={{ article.title|sans_emoji|urlencode }}"
                    target="_blank"
                    rel="noopener"
                    class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-ocre-400 hover:bg-ocre-400/10 transition-colors"
@@ -189,7 +190,7 @@
                 </a>
 
                 {# WhatsApp #}
-                <a href="https://api.whatsapp.com/send?text={{ article.title|urlencode }}%20{{ canonical_url }}"
+                <a href="https://api.whatsapp.com/send?text={{ article.title|sans_emoji|urlencode }}%20{{ canonical_url }}"
                    target="_blank"
                    rel="noopener"
                    class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-green-400 hover:bg-green-400/10 transition-colors"
@@ -198,7 +199,7 @@
                 </a>
 
                 {# Email #}
-                <a href="mailto:?subject={{ article.title|urlencode }}&body={{ article.title|urlencode }}%20-%20{{ canonical_url }}"
+                <a href="mailto:?subject={{ article.title|sans_emoji|urlencode }}&body={{ article.title|sans_emoji|urlencode }}%20-%20{{ canonical_url }}"
                    class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-ocre-400 hover:bg-ocre-400/10 transition-colors"
                    title="Partager par Email">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>

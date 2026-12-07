@@ -1,4 +1,5 @@
 {% extends 'core/base.html' %}
+{% load icons %}
 
 {% block title %}Services — Développement & Déploiement{% endblock %}
 {% block description %}Applications métier sur mesure, API REST, landing pages performantes. Solutions Django professionnelles pour vos projets.{% endblock %}
@@ -8,12 +9,12 @@
 <section class="relative pt-24 pb-16 md:pt-32 md:pb-24 px-6 md:px-12 text-center overflow-hidden">
 
     {# Fond Grid & Halo #}
-    <div class="absolute inset-0 -z-10 h-full w-full bg-[#16120e]"></div>
-    <div class="absolute top-0 left-1/4 w-[500px] h-[500px] bg-ocre-500/5 blur-[120px] rounded-full -z-10 pointer-events-none"></div>
+    <div class="absolute inset-0 -z-10 h-full w-full bg-[#0a0a0a]"></div>
+    <div class="absolute top-0 left-1/4 w-[500px] h-[500px] bg-white/[0.03] blur-[120px] rounded-full -z-10 pointer-events-none"></div>
 
     <div class="max-w-4xl mx-auto relative z-10">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ocre-500/10 border border-ocre-500/20 text-ocre-400 text-xs font-bold uppercase tracking-wide mb-6">
-            <span>✨</span> Solutions Digitales
+            {% icon "layers" "w-3.5 h-3.5" %} Solutions Digitales
         </div>
 
         <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tight mb-6 text-white font-display">
@@ -35,21 +36,21 @@
         {# ═══════════════════════════════════════════ #}
         {# Service 1 : Applications Métier             #}
         {# ═══════════════════════════════════════════ #}
-        <div class="group relative bg-[#1f1a15] border border-white/5 rounded-3xl p-8 hover:border-ocre-500/30 transition-all duration-300 hover:shadow-2xl hover:shadow-ocre-900/20 hover:-translate-y-1">
+        <div class="group relative bg-[#141414] border border-white/5 rounded-3xl p-8 hover:border-ocre-500/30 transition-all duration-300 hover:shadow-2xl hover:shadow-ocre-900/20 hover:-translate-y-1">
             <div class="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity">
                 <svg class="w-24 h-24 text-ocre-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zm0 9l2.5-1.25L12 8.5l-2.5 1.25L12 11zm0 2.5l-5-2.5-5 2.5L12 22l10-8.5-5-2.5-5 2.5z"/></svg>
             </div>
 
-            <div class="w-16 h-16 bg-gradient-to-br from-ocre-500/20 to-ocre-500/20 rounded-2xl flex items-center justify-center text-ocre-400 text-3xl mb-8 border border-ocre-500/20 shadow-lg shadow-ocre-500/10">
-                ⚡
+            <div class="w-16 h-16 bg-gradient-to-br from-ocre-500/20 to-ocre-500/20 rounded-2xl flex items-center justify-center text-ocre-400 mb-8 border border-ocre-500/20 shadow-lg shadow-ocre-500/10">
+                {% icon "layout-dashboard" "w-8 h-8" %}
             </div>
 
             <h3 class="text-2xl font-bold text-white mb-4 font-display group-hover:text-ocre-400 transition-colors">Applications Métier</h3>
 
-            {# ✅ Description orientée résultat client #}
+            {# Description orientée résultat client #}
             <p class="text-gray-400 mb-8 leading-relaxed">
                 Digitalisez vos processus (gestion, suivi, reporting) avec une application fiable, évolutive et simple à utiliser.
-                <span class="text-ocre-400/80 font-medium">Objectif : réduire les tâches manuelles, limiter les erreurs et centraliser vos données.</span>
+                <span class="text-gray-200 font-medium">Objectif : réduire les tâches manuelles, limiter les erreurs et centraliser vos données.</span>
             </p>
 
             <ul class="space-y-4 mb-8 border-t border-white/5 pt-6">
@@ -71,10 +72,10 @@
                 </li>
             </ul>
 
-            {# ✅ Badge Livrables (remplace prix) #}
+            {# Badge Livrables (remplace prix) #}
             <div class="flex flex-wrap gap-2">
                 <span class="inline-flex items-center gap-1 bg-ocre-500/10 border border-ocre-500/20 rounded-full px-3 py-1.5 text-xs text-ocre-300 font-bold uppercase tracking-wide">
-                    📦 Livrables
+                    {% icon "package" "w-3.5 h-3.5" %} Livrables
                 </span>
                 <span class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-full text-xs text-gray-300">Cahier des charges</span>
                 <span class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-full text-xs text-gray-300">MVP / V1</span>
@@ -85,21 +86,21 @@
         {# ═══════════════════════════════════════════ #}
         {# Service 2 : API REST & Backend              #}
         {# ═══════════════════════════════════════════ #}
-        <div class="group relative bg-[#1f1a15] border border-white/5 rounded-3xl p-8 hover:border-ocre-500/30 transition-all duration-300 hover:shadow-2xl hover:shadow-ocre-900/20 hover:-translate-y-1">
+        <div class="group relative bg-[#141414] border border-white/5 rounded-3xl p-8 hover:border-ocre-500/30 transition-all duration-300 hover:shadow-2xl hover:shadow-ocre-900/20 hover:-translate-y-1">
             <div class="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity">
                 <svg class="w-24 h-24 text-ocre-500" fill="currentColor" viewBox="0 0 24 24"><path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
             </div>
 
-            <div class="w-16 h-16 bg-gradient-to-br from-ocre-500/20 to-ocre-500/20 rounded-2xl flex items-center justify-center text-ocre-400 text-3xl mb-8 border border-ocre-500/20 shadow-lg shadow-ocre-500/10">
-                🔌
+            <div class="w-16 h-16 bg-gradient-to-br from-ocre-500/20 to-ocre-500/20 rounded-2xl flex items-center justify-center text-ocre-400 mb-8 border border-ocre-500/20 shadow-lg shadow-ocre-500/10">
+                {% icon "plug-zap" "w-8 h-8" %}
             </div>
 
             <h3 class="text-2xl font-bold text-white mb-4 font-display group-hover:text-ocre-400 transition-colors">API REST & Backend</h3>
 
-            {# ✅ Description orientée résultat client #}
+            {# Description orientée résultat client #}
             <p class="text-gray-400 mb-8 leading-relaxed">
                 Backend robuste pour web et mobile : API documentée, sécurisée et optimisée.
-                <span class="text-ocre-400/80 font-medium">Objectif : accélérer votre produit et garantir une intégration fluide avec vos partenaires.</span>
+                <span class="text-gray-200 font-medium">Objectif : accélérer votre produit et garantir une intégration fluide avec vos partenaires.</span>
             </p>
 
             <ul class="space-y-4 mb-8 border-t border-white/5 pt-6">
@@ -121,10 +122,10 @@
                 </li>
             </ul>
 
-            {# ✅ Badge Livrables (remplace prix) #}
+            {# Badge Livrables (remplace prix) #}
             <div class="flex flex-wrap gap-2">
                 <span class="inline-flex items-center gap-1 bg-ocre-500/10 border border-ocre-500/20 rounded-full px-3 py-1.5 text-xs text-ocre-300 font-bold uppercase tracking-wide">
-                    📦 Livrables
+                    {% icon "package" "w-3.5 h-3.5" %} Livrables
                 </span>
                 <span class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-full text-xs text-gray-300">API documentée</span>
                 <span class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-full text-xs text-gray-300">Tests inclus</span>
@@ -135,17 +136,17 @@
         {# ═══════════════════════════════════════════ #}
         {# Service 3 : Sites & Landing Pages           #}
         {# ═══════════════════════════════════════════ #}
-        <div class="group relative bg-[#1f1a15] border border-white/5 rounded-3xl p-8 hover:border-ocre-500/30 transition-all duration-300 hover:shadow-2xl hover:shadow-ocre-900/20 hover:-translate-y-1">
-            <div class="w-16 h-16 bg-gradient-to-br from-ocre-500/20 to-ocre-500/20 rounded-2xl flex items-center justify-center text-ocre-400 text-3xl mb-8 border border-ocre-500/20 shadow-lg shadow-ocre-500/10">
-                🎨
+        <div class="group relative bg-[#141414] border border-white/5 rounded-3xl p-8 hover:border-ocre-500/30 transition-all duration-300 hover:shadow-2xl hover:shadow-ocre-900/20 hover:-translate-y-1">
+            <div class="w-16 h-16 bg-gradient-to-br from-ocre-500/20 to-ocre-500/20 rounded-2xl flex items-center justify-center text-ocre-400 mb-8 border border-ocre-500/20 shadow-lg shadow-ocre-500/10">
+                {% icon "layout-template" "w-8 h-8" %}
             </div>
 
             <h3 class="text-2xl font-bold text-white mb-4 font-display group-hover:text-ocre-400 transition-colors">Sites & Landing Pages</h3>
 
-            {# ✅ Description orientée résultat client #}
+            {# Description orientée résultat client #}
             <p class="text-gray-400 mb-8 leading-relaxed">
                 Site vitrine et landing pages rapides, orientées conversion et SEO.
-                <span class="text-ocre-400/80 font-medium">Objectif : inspirer confiance, générer des leads et améliorer votre visibilité en ligne.</span>
+                <span class="text-gray-200 font-medium">Objectif : inspirer confiance, générer des leads et améliorer votre visibilité en ligne.</span>
             </p>
 
             <ul class="space-y-4 mb-8 border-t border-white/5 pt-6">
@@ -167,10 +168,10 @@
                 </li>
             </ul>
 
-            {# ✅ Badge Livrables (remplace prix) #}
+            {# Badge Livrables (remplace prix) #}
             <div class="flex flex-wrap gap-2">
                 <span class="inline-flex items-center gap-1 bg-ocre-500/10 border border-ocre-500/20 rounded-full px-3 py-1.5 text-xs text-ocre-300 font-bold uppercase tracking-wide">
-                    📦 Livrables
+                    {% icon "package" "w-3.5 h-3.5" %} Livrables
                 </span>
                 <span class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-full text-xs text-gray-300">Maquettes validées</span>
                 <span class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-full text-xs text-gray-300">Site déployé</span>
@@ -181,17 +182,17 @@
         {# ═══════════════════════════════════════════ #}
         {# Service 4 : Maintenance & DevOps            #}
         {# ═══════════════════════════════════════════ #}
-        <div class="group relative bg-[#1f1a15] border border-white/5 rounded-3xl p-8 hover:border-ocre-500/30 transition-all duration-300 hover:shadow-2xl hover:shadow-ocre-900/20 hover:-translate-y-1">
-            <div class="w-16 h-16 bg-gradient-to-br from-ocre-500/20 to-ocre-500/20 rounded-2xl flex items-center justify-center text-ocre-400 text-3xl mb-8 border border-ocre-500/20 shadow-lg shadow-ocre-500/10">
-                🛠️
+        <div class="group relative bg-[#141414] border border-white/5 rounded-3xl p-8 hover:border-ocre-500/30 transition-all duration-300 hover:shadow-2xl hover:shadow-ocre-900/20 hover:-translate-y-1">
+            <div class="w-16 h-16 bg-gradient-to-br from-ocre-500/20 to-ocre-500/20 rounded-2xl flex items-center justify-center text-ocre-400 mb-8 border border-ocre-500/20 shadow-lg shadow-ocre-500/10">
+                {% icon "server-cog" "w-8 h-8" %}
             </div>
 
             <h3 class="text-2xl font-bold text-white mb-4 font-display group-hover:text-ocre-400 transition-colors">Maintenance & DevOps</h3>
 
-            {# ✅ Description orientée résultat client #}
+            {# Description orientée résultat client #}
             <p class="text-gray-400 mb-8 leading-relaxed">
                 Exploitation et amélioration continue : surveillance, sauvegardes, mises à jour et optimisation.
-                <span class="text-ocre-400/80 font-medium">Objectif : garantir la disponibilité et la sécurité sans interruption d'activité.</span>
+                <span class="text-gray-200 font-medium">Objectif : garantir la disponibilité et la sécurité sans interruption d'activité.</span>
             </p>
 
             <ul class="space-y-4 mb-8 border-t border-white/5 pt-6">
@@ -213,10 +214,10 @@
                 </li>
             </ul>
 
-            {# ✅ Badge Livrables (remplace prix) #}
+            {# Badge Livrables (remplace prix) #}
             <div class="flex flex-wrap gap-2">
                 <span class="inline-flex items-center gap-1 bg-ocre-500/10 border border-ocre-500/20 rounded-full px-3 py-1.5 text-xs text-ocre-300 font-bold uppercase tracking-wide">
-                    📦 Livrables
+                    {% icon "package" "w-3.5 h-3.5" %} Livrables
                 </span>
                 <span class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-full text-xs text-gray-300">Rapport mensuel</span>
                 <span class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-full text-xs text-gray-300">Tableau de bord</span>
@@ -230,10 +231,10 @@
     {# Service 5 : Audit & Sécurité (carte full-width, signature) #}
     {# ═══════════════════════════════════════════════════════════ #}
     <div class="mt-8 lg:mt-10">
-        <div class="group relative bg-[#1f1a15] border border-white/5 rounded-3xl p-8 md:p-10 hover:border-terre-500/30 transition-all duration-300 hover:shadow-2xl hover:shadow-terre-900/20 hover:-translate-y-1 overflow-hidden">
+        <div class="group relative bg-[#141414] border border-white/5 rounded-3xl p-8 md:p-10 hover:border-terre-500/30 transition-all duration-300 hover:shadow-2xl hover:shadow-terre-900/20 hover:-translate-y-1 overflow-hidden">
 
             {# Halo décoratif #}
-            <div class="absolute -top-20 -right-20 w-[400px] h-[400px] bg-terre-500/5 blur-[100px] rounded-full pointer-events-none"></div>
+            <div class="absolute -top-20 -right-20 w-[400px] h-[400px] bg-white/[0.03] blur-[100px] rounded-full pointer-events-none"></div>
 
             {# Badge "Nouveau" #}
 
@@ -241,21 +242,21 @@
 
                 {# Colonne gauche — icône + titre + description #}
                 <div class="flex-1">
-                    <div class="w-16 h-16 bg-gradient-to-br from-terre-500/20 to-ocre-500/20 rounded-2xl flex items-center justify-center text-3xl mb-8 border border-terre-500/20 shadow-lg shadow-terre-500/10">
-                        🔍
+                    <div class="w-16 h-16 bg-gradient-to-br from-terre-500/20 to-ocre-500/20 rounded-2xl flex items-center justify-center text-terre-400 mb-8 border border-terre-500/20 shadow-lg shadow-terre-500/10">
+                        {% icon "scan-search" "w-8 h-8" %}
                     </div>
 
                     <h3 class="text-2xl font-bold text-white mb-4 font-display group-hover:text-terre-400 transition-colors">Audit & Sécurité</h3>
 
                     <p class="text-gray-400 mb-8 leading-relaxed max-w-xl">
                         Vous avez une application en production et vous voulez savoir où elle est fragile, lente ou risquée. Je livre un diagnostic complet avec un plan d'action concret et priorisé.
-                        <span class="text-terre-400/80 font-medium"> Objectif : identifier les risques avant qu'ils deviennent des incidents, et récupérer des performances perdues.</span>
+                        <span class="text-gray-200 font-medium"> Objectif : identifier les risques avant qu'ils deviennent des incidents, et récupérer des performances perdues.</span>
                     </p>
 
-                    {# ✅ Badge Livrables #}
+                    {# Badge Livrables #}
                     <div class="flex flex-wrap gap-2">
                         <span class="inline-flex items-center gap-1 bg-terre-500/10 border border-terre-500/20 rounded-full px-3 py-1.5 text-xs text-terre-300 font-bold uppercase tracking-wide">
-                            📦 Livrables
+                            {% icon "package" "w-3.5 h-3.5" %} Livrables
                         </span>
                         <span class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-full text-xs text-gray-300">Rapport PDF détaillé</span>
                         <span class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-full text-xs text-gray-300">Plan d'action priorisé</span>
@@ -267,9 +268,9 @@
                 <div class="flex flex-col gap-4 md:w-72 lg:w-80 shrink-0">
 
                     {# Pilier 1 — Performance #}
-                    <div class="bg-[#1a1611] border border-white/5 rounded-2xl p-5 hover:border-ocre-500/20 transition-colors">
+                    <div class="bg-[#111111] border border-white/5 rounded-2xl p-5 hover:border-ocre-500/20 transition-colors">
                         <div class="flex items-center gap-3 mb-3">
-                            <span class="text-xl">⚡</span>
+                            {% icon "gauge" "w-5 h-5 shrink-0 text-ocre-400" %}
                             <h4 class="text-sm font-bold text-white">Audit Performance</h4>
                         </div>
                         <ul class="text-xs text-gray-400 space-y-1.5">
@@ -280,9 +281,9 @@
                     </div>
 
                     {# Pilier 2 — Sécurité #}
-                    <div class="bg-[#1a1611] border border-white/5 rounded-2xl p-5 hover:border-terre-500/20 transition-colors">
+                    <div class="bg-[#111111] border border-white/5 rounded-2xl p-5 hover:border-terre-500/20 transition-colors">
                         <div class="flex items-center gap-3 mb-3">
-                            <span class="text-xl">🔒</span>
+                            {% icon "lock-keyhole" "w-5 h-5 shrink-0 text-terre-400" %}
                             <h4 class="text-sm font-bold text-white">Audit Sécurité</h4>
                         </div>
                         <ul class="text-xs text-gray-400 space-y-1.5">
@@ -293,9 +294,9 @@
                     </div>
 
                     {# Pilier 3 — Code & Architecture #}
-                    <div class="bg-[#1a1611] border border-white/5 rounded-2xl p-5 hover:border-ocre-500/20 transition-colors">
+                    <div class="bg-[#111111] border border-white/5 rounded-2xl p-5 hover:border-ocre-500/20 transition-colors">
                         <div class="flex items-center gap-3 mb-3">
-                            <span class="text-xl">🧪</span>
+                            {% icon "code-xml" "w-5 h-5 shrink-0 text-ocre-400" %}
                             <h4 class="text-sm font-bold text-white">Audit Code & Architecture</h4>
                         </div>
                         <ul class="text-xs text-gray-400 space-y-1.5">
@@ -320,18 +321,18 @@
         <p class="text-xs font-bold uppercase tracking-widest text-gray-500">Inclus dans chaque projet</p>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="bg-[#1f1a15] border border-white/5 rounded-3xl p-6 hover:border-ocre-500/20 transition-colors">
-            <div class="text-2xl mb-3">✅</div>
+        <div class="bg-[#141414] border border-white/5 rounded-3xl p-6 hover:border-ocre-500/20 transition-colors">
+            <div class="mb-3 text-ocre-400">{% icon "circle-check" "w-7 h-7" %}</div>
             <h3 class="text-lg font-bold text-white mb-2 font-display">Qualité & fiabilité</h3>
             <p class="text-sm text-gray-400 leading-relaxed">Tests, logs, gestion d'erreurs et livraisons itératives pour éviter les mauvaises surprises en production.</p>
         </div>
-        <div class="bg-[#1f1a15] border border-white/5 rounded-3xl p-6 hover:border-terre-500/20 transition-colors">
-            <div class="text-2xl mb-3">🛡️</div>
+        <div class="bg-[#141414] border border-white/5 rounded-3xl p-6 hover:border-terre-500/20 transition-colors">
+            <div class="mb-3 text-terre-400">{% icon "shield-check" "w-7 h-7" %}</div>
             <h3 class="text-lg font-bold text-white mb-2 font-display">Sécurité intégrée</h3>
             <p class="text-sm text-gray-400 leading-relaxed">Bonnes pratiques OWASP, durcissement Django, contrôle d'accès et protection des données — pas en option, par défaut.</p>
         </div>
-        <div class="bg-[#1f1a15] border border-white/5 rounded-3xl p-6 hover:border-ocre-500/20 transition-colors">
-            <div class="text-2xl mb-3">📦</div>
+        <div class="bg-[#141414] border border-white/5 rounded-3xl p-6 hover:border-ocre-500/20 transition-colors">
+            <div class="mb-3 text-ocre-400">{% icon "package" "w-7 h-7" %}</div>
             <h3 class="text-lg font-bold text-white mb-2 font-display">Livrables clairs</h3>
             <p class="text-sm text-gray-400 leading-relaxed">Documentation, formation et un projet maintenable sur le long terme — pas du code "jetable" que vous ne pourrez pas faire évoluer.</p>
         </div>
@@ -351,7 +352,7 @@
 
         <div class="grid md:grid-cols-4 gap-12">
             <div class="relative group text-center md:text-left">
-                <div class="w-16 h-16 bg-[#241e18] border border-white/10 rounded-2xl flex items-center justify-center text-2xl font-bold text-white mb-6 relative z-10 mx-auto md:mx-0 shadow-xl group-hover:scale-110 transition-transform duration-300 group-hover:border-ocre-500/50">
+                <div class="w-16 h-16 bg-[#1c1c1c] border border-white/10 rounded-2xl flex items-center justify-center text-2xl font-bold text-white mb-6 relative z-10 mx-auto md:mx-0 shadow-xl group-hover:scale-110 transition-transform duration-300 group-hover:border-ocre-500/50">
                     1
                 </div>
                 <h3 class="text-xl font-bold text-white mb-3">Découverte</h3>
@@ -361,7 +362,7 @@
             </div>
 
             <div class="relative group text-center md:text-left">
-                <div class="w-16 h-16 bg-[#241e18] border border-white/10 rounded-2xl flex items-center justify-center text-2xl font-bold text-white mb-6 relative z-10 mx-auto md:mx-0 shadow-xl group-hover:scale-110 transition-transform duration-300 group-hover:border-ocre-500/50">
+                <div class="w-16 h-16 bg-[#1c1c1c] border border-white/10 rounded-2xl flex items-center justify-center text-2xl font-bold text-white mb-6 relative z-10 mx-auto md:mx-0 shadow-xl group-hover:scale-110 transition-transform duration-300 group-hover:border-ocre-500/50">
                     2
                 </div>
                 <h3 class="text-xl font-bold text-white mb-3">Conception</h3>
@@ -371,7 +372,7 @@
             </div>
 
             <div class="relative group text-center md:text-left">
-                <div class="w-16 h-16 bg-[#241e18] border border-white/10 rounded-2xl flex items-center justify-center text-2xl font-bold text-white mb-6 relative z-10 mx-auto md:mx-0 shadow-xl group-hover:scale-110 transition-transform duration-300 group-hover:border-ocre-500/50">
+                <div class="w-16 h-16 bg-[#1c1c1c] border border-white/10 rounded-2xl flex items-center justify-center text-2xl font-bold text-white mb-6 relative z-10 mx-auto md:mx-0 shadow-xl group-hover:scale-110 transition-transform duration-300 group-hover:border-ocre-500/50">
                     3
                 </div>
                 <h3 class="text-xl font-bold text-white mb-3">Développement</h3>
@@ -381,7 +382,7 @@
             </div>
 
             <div class="relative group text-center md:text-left">
-                <div class="w-16 h-16 bg-[#241e18] border border-white/10 rounded-2xl flex items-center justify-center text-2xl font-bold text-white mb-6 relative z-10 mx-auto md:mx-0 shadow-xl group-hover:scale-110 transition-transform duration-300 group-hover:border-ocre-500/50">
+                <div class="w-16 h-16 bg-[#1c1c1c] border border-white/10 rounded-2xl flex items-center justify-center text-2xl font-bold text-white mb-6 relative z-10 mx-auto md:mx-0 shadow-xl group-hover:scale-110 transition-transform duration-300 group-hover:border-ocre-500/50">
                     4
                 </div>
                 <h3 class="text-xl font-bold text-white mb-3">Déploiement</h3>
@@ -395,20 +396,20 @@
 
 {# --- CTA FINAL --- #}
 <section class="py-24 px-6 md:px-12 text-center">
-    <div class="max-w-4xl mx-auto bg-gradient-to-b from-[#241e18] to-[#18140f] border border-white/5 rounded-[3rem] p-10 md:p-16 relative overflow-hidden">
+    <div class="max-w-4xl mx-auto bg-gradient-to-b from-[#1c1c1c] to-[#0f0f0f] border border-white/5 rounded-[3rem] p-10 md:p-16 relative overflow-hidden">
 
         {# Glow effect #}
-        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[300px] bg-accent/5 blur-[100px] rounded-full -z-10 pointer-events-none"></div>
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[300px] bg-white/[0.03] blur-[100px] rounded-full -z-10 pointer-events-none"></div>
 
         <h2 class="text-3xl md:text-4xl font-bold text-white mb-6 font-display">Prêt à digitaliser votre activité ?</h2>
 
-        {# ✅ Texte CTA "vendeur" + orienté action #}
+        {# Texte CTA "vendeur" + orienté action #}
         <p class="text-gray-400 mb-10 text-lg max-w-2xl mx-auto">
             Décrivez votre besoin en 2 minutes. Je vous réponds avec une proposition claire : étapes, délais et livrables.
         </p>
 
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
-            {# ✅ CTA principal adouci #}
+            {# CTA principal adouci #}
             <a href="{% url 'contact' %}" class="px-8 py-4 bg-white text-black font-bold rounded-full hover:bg-gray-200 transition-all hover:scale-105 shadow-lg shadow-white/10">
                 Recevoir une proposition
             </a>
