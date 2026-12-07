@@ -20,11 +20,11 @@ export default {
         xs: "475px",
       },
       colors: {
-        dark: "#08080a",
-        card: "#111114",
-        border: "#1e1e23",
-        muted: "#9ca3af",
-        accent: "#e8e0d0",
+        dark: "#16120e",
+        card: "#1f1a15",
+        border: "#2e271f",
+        muted: "#b3a898",
+        accent: "#d6a249",
       },
       fontFamily: {
         display: ["Plus Jakarta Sans", "sans-serif"],

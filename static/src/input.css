@@ -21,11 +21,57 @@
 @theme {
   --breakpoint-xs: 475px;
 
-  --color-dark:   #08080a;
-  --color-card:   #111114;
-  --color-border: #1e1e23;
-  --color-muted:  #9ca3af;
-  --color-accent: #e8e0d0;
+  /* Palette « ocre » (2026-12) : un sombre chaud et une seule couleur de marque,
+     l'or du logo, a la place du noir bleute et des accents bleu / violet / vert /
+     cyan qui donnaient au site un air de modele « tech ». Le vert, le rouge et le
+     jaune ne servent plus qu'aux messages (succes, erreur, alerte) et a WhatsApp. */
+  --color-dark:   #16120e;
+  --color-card:   #1f1a15;
+  --color-border: #2e271f;
+  --color-muted:  #b3a898;
+  --color-accent: #d6a249;   /* = ocre-400 */
+
+  /* Blanc chaud : text-white, bg-white/5, border-white/10... tirent vers le creme. */
+  --color-white: #f7f2ea;
+
+  /* Gris chauds : remplacent les gris bleutes de Tailwind (text-gray-400, etc.). */
+  --color-gray-50:  #faf8f5;
+  --color-gray-100: #f3efe9;
+  --color-gray-200: #e6e0d7;
+  --color-gray-300: #d2cabe;
+  --color-gray-400: #b3a898;
+  --color-gray-500: #8f8475;
+  --color-gray-600: #6e6458;
+  --color-gray-700: #51493f;
+  --color-gray-800: #37312a;
+  --color-gray-900: #231e19;
+  --color-gray-950: #15110d;
+
+  /* Ocre (or du logo) : couleur de marque, pour liens, boutons, titres de section. */
+  --color-ocre-50:  #fbf6ec;
+  --color-ocre-100: #f5e8cc;
+  --color-ocre-200: #ecd29c;
+  --color-ocre-300: #e2bb6f;
+  --color-ocre-400: #d6a249;
+  --color-ocre-500: #c08a33;
+  --color-ocre-600: #a06f28;
+  --color-ocre-700: #7d5622;
+  --color-ocre-800: #5c401c;
+  --color-ocre-900: #3d2b14;
+  --color-ocre-950: #241a0c;
+
+  /* Terre cuite : seconde couleur, reservee a l'offre audit et securite. */
+  --color-terre-50:  #fbf1ec;
+  --color-terre-100: #f5dccf;
+  --color-terre-200: #eab9a0;
+  --color-terre-300: #dd9472;
+  --color-terre-400: #cf7350;
+  --color-terre-500: #b8572e;
+  --color-terre-600: #964522;
+  --color-terre-700: #73351b;
+  --color-terre-800: #522715;
+  --color-terre-900: #36190d;
+  --color-terre-950: #1f0e07;
 
   --font-display: "Plus Jakarta Sans", sans-serif;
   --font-body:    "Inter", sans-serif;
@@ -68,7 +114,7 @@
 .prose figure.image > img { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: 1rem; }
 .prose figure.image > figcaption {
   display: table-caption; caption-side: bottom; padding-top: .5rem;
-  font-size: .875rem; text-align: center; color: #9ca3af;
+  font-size: .875rem; text-align: center; color: #b3a898;
 }
 .prose figure.image_resized { display: block; box-sizing: border-box; max-width: 100%; }
 .prose figure.image_resized > img { width: 100%; }
@@ -87,9 +133,9 @@
 
 .prose pre:has(> code[class*="language-"]) {
   overflow-x: auto; margin: 1.5rem 0; padding: 1rem 1.25rem;
-  background: #111114; border: 1px solid rgb(255 255 255 / .1); border-radius: 1rem;
+  background: #1f1a15; border: 1px solid rgb(255 255 255 / .1); border-radius: 1rem;
 }
 .prose pre > code[class*="language-"] {
-  display: block; padding: 0; background: none; color: #e5e7eb; white-space: pre;
+  display: block; padding: 0; background: none; color: #ece6dc; white-space: pre;
   font: .875rem/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }

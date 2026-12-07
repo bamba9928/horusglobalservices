@@ -5,18 +5,18 @@
 {% block robots %}noindex{% endblock %}
 
 {% block content %}
-<section class="relative min-h-[calc(100vh-var(--header-h,0px))] overflow-hidden bg-[#08080a]">
+<section class="relative min-h-[calc(100vh-var(--header-h,0px))] overflow-hidden bg-[#16120e]">
   {# Background grid #}
-  <div class="absolute inset-0 -z-10 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
+  <div class="absolute inset-0 -z-10"></div>
 
   {# Halos #}
-  <div class="absolute -top-24 left-1/4 h-[520px] w-[520px] rounded-full bg-emerald-500/10 blur-[120px] -z-10"></div>
-  <div class="absolute -bottom-32 right-1/4 h-[520px] w-[520px] rounded-full bg-cyan-500/10 blur-[120px] -z-10"></div>
+  <div class="absolute -top-24 left-1/4 h-[520px] w-[520px] rounded-full bg-ocre-500/5 blur-[120px] -z-10"></div>
+  <div class="absolute -bottom-32 right-1/4 h-[520px] w-[520px] rounded-full bg-ocre-500/5 blur-[120px] -z-10"></div>
 
   <div class="mx-auto max-w-5xl px-6 py-16 sm:py-20">
     <div class="flex min-h-[70vh] flex-col items-center justify-center text-center">
       <div class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-white/80">
-        <span class="inline-block h-2 w-2 rounded-full bg-emerald-400"></span>
+        <span class="inline-block h-2 w-2 rounded-full bg-ocre-400"></span>
         Erreur 404 — ressource introuvable
       </div>
 
@@ -35,7 +35,7 @@
 
       <div class="mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4">
         <a href="{% url 'home' %}"
-           class="inline-flex items-center justify-center rounded-xl bg-emerald-500 px-6 py-3 text-white font-semibold shadow-lg shadow-emerald-500/20 hover:bg-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-400/60">
+           class="inline-flex items-center justify-center rounded-xl bg-ocre-400 px-6 py-3 text-dark font-semibold shadow-lg shadow-ocre-500/20 hover:bg-ocre-300 focus:outline-none focus:ring-2 focus:ring-ocre-400/60">
           Retour à l’accueil
         </a>
 
@@ -58,7 +58,7 @@
               type="search"
               name="q"
               placeholder="Ex: API Django, portfolio, SEO…"
-              class="w-full rounded-xl bg-[#0f0f12] border border-white/10 px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-emerald-400/40"
+              class="w-full rounded-xl bg-[#1c1713] border border-white/10 px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-ocre-400/40"
             />
             <button
               type="submit"
@@ -68,11 +68,11 @@
           </form>
 
           <div class="mt-4 flex flex-wrap gap-2">
-            <a href="{% url 'contact' %}" class="text-sm text-emerald-300 hover:text-emerald-200">Contact</a>
+            <a href="{% url 'contact' %}" class="text-sm text-ocre-300 hover:text-ocre-200">Contact</a>
             <span class="text-white/30">•</span>
-            <a href="{% url 'services' %}" class="text-sm text-emerald-300 hover:text-emerald-200">Services</a>
+            <a href="{% url 'services' %}" class="text-sm text-ocre-300 hover:text-ocre-200">Services</a>
             <span class="text-white/30">•</span>
-            <a href="{% url 'services' %}" class="text-sm text-emerald-300 hover:text-emerald-200">Nos services</a>
+            <a href="{% url 'services' %}" class="text-sm text-ocre-300 hover:text-ocre-200">Nos services</a>
           </div>
         </div>
 
