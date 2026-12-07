@@ -226,8 +226,10 @@ class ContactForm(forms.ModelForm):
         if any(keyword in lower_msg for keyword in spam_keywords):
             raise forms.ValidationError("Message détecté comme spam.")
 
-        # Balises HTML / BBCode : un visiteur n'en écrit pas, les robots à liens si
-        if re.search(r"<\s*/?\s*[a-z][a-z0-9]*(\s[^<>]*)?>|\[/?(url|link|img)\b|href\s*=", lower_msg):
+        # Balises HTML / BBCode : un visiteur n'en écrit pas, les robots à liens si.
+        # Pas d'espace après "<" (comme en HTML) : "a < b et c > d" reste permis. Aucun
+        # quantificateur ambigu (temps linéaire, pas de ReDoS sur "<" + milliers d'espaces).
+        if re.search(r"</?[a-z][a-z0-9]*(?:\s[^<>]*)?>|\[/?(?:url|link|img)\b|href\s*=", lower_msg):
             raise forms.ValidationError("Le message ne doit pas contenir de code HTML.")
 
         # Trop de liens => suspect

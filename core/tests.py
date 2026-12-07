@@ -212,10 +212,19 @@ class ContactAntiSpamTests(TestCase):
         for message in (
             "Mon site actuel est https://exemple.sn, je veux une refonte en < 2 mois.",
             "Bonjour, budget 3 > 2 millions ? Merci de me rappeler au +221 77 000 12 34.",
+            "Il faut que le délai a < b et que le coût c > d, merci <3",
         ):
             with self.subTest(message):
                 form = self._form(message=message)
                 self.assertTrue(form.is_valid(), form.errors)
+
+    def test_html_filter_is_not_vulnerable_to_redos(self):
+        # Alerte CodeQL : l'ancienne regex prenait ~3 s sur "<" + 20 000 espaces
+        for message in ("<" + " " * 50000 + "x", "<a" + " " * 50000, "</" * 25000):
+            with self.subTest(message[:3]):
+                started = time.perf_counter()
+                self._form(message=message).is_valid()
+                self.assertLess(time.perf_counter() - started, 1)
 
     def test_form_token_is_required_signed_and_not_too_fresh(self):
         cases = {
