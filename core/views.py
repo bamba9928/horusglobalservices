@@ -281,7 +281,7 @@ def llms_txt(request):
             for a in Article.objects.filter(is_published=True).order_by("-created_at")
         ],
         "projects": [
-            (p.title, site + p.get_absolute_url(), _one_line(p.description, 200))
+            (p.title, site + p.get_absolute_url(), _one_line(p.lead, 200))
             for p in Project.objects.all().order_by("-id")
         ],
         "legal_pages": [

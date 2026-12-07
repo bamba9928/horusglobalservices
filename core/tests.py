@@ -651,7 +651,8 @@ class SeoMetadataTests(TestCase):
         _make_project(
             "assur",
             title="Gestion assurance",
-            description="<h2>Gestion assurance auto</h2>\n<p>Devis, clients et\n\nvéhicules.</p>" + " mot" * 80,
+            # Une ligne vide terminerait le resume (premier paragraphe) : sauts simples ici.
+            description="<h2>Gestion assurance auto</h2>\n<p>Devis, clients et\n  véhicules.</p>" + " mot" * 80,
         )
 
         html = self.client.get(reverse("project_detail", args=["assur"])).content.decode()
@@ -662,6 +663,26 @@ class SeoMetadataTests(TestCase):
         self.assertNotIn("\n", description)
         self.assertLessEqual(len(description), 160)
         self.assertEqual(_meta(html, "property", "og:title"), "Gestion assurance — Réalisation | Horus Global")
+
+    def test_project_summary_stops_at_the_first_paragraph(self):
+        """Le resume ne deborde plus sur le paragraphe suivant (fins de ligne de l'admin : CRLF)."""
+        _make_project(
+            "immo",
+            title="Immo",
+            description="Plateforme immobilière au Sénégal.\r\n\r\nL'espace propriétaire suit les paiements.",
+        )
+
+        html = self.client.get(reverse("project_detail", args=["immo"])).content.decode()
+        llms = self.client.get("/llms.txt").content.decode()
+
+        self.assertEqual(_meta(html, "name", "description"), "Plateforme immobilière au Sénégal.")
+        self.assertIn("/portfolio/immo/): Plateforme immobilière au Sénégal.\n", llms)
+        self.assertIn("suit les paiements", html)  # la page affiche toujours la description entiere
+
+    def test_project_lead_without_blank_line_is_the_whole_description(self):
+        project = Project(description="  Une seule ligne.\nSuite sans ligne vide.  ")
+
+        self.assertEqual(project.lead, "Une seule ligne.\nSuite sans ligne vide.")
 
     def test_article_author_is_the_person_of_the_about_page(self):
         _make_article("publie", title="L'article publié")
