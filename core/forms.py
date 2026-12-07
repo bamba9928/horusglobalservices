@@ -1,10 +1,60 @@
+import json
+import logging
+import re
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
 from django import forms
+from django.conf import settings
+from django.core import signing
 from django.core.exceptions import ValidationError
 from django.core.cache import cache
-from django.utils import timezone
-import re
 
 from .models import Contact
+
+logger = logging.getLogger(__name__)
+
+# Jeton de formulaire : heure d'affichage signée par le serveur (infalsifiable), posée
+# dans le champ caché par JavaScript uniquement (voir templates/core/contact.html).
+# Un robot qui poste sans exécuter de JS, ou trop vite, ou avec un vieux jeton, est refusé.
+FORM_TOKEN_SALT = "core.contact.form-token"
+FORM_MIN_SECONDS = 3  # moins que ça : un humain n'a pas pu remplir le formulaire
+FORM_MAX_AGE = 6 * 3600  # au-delà, la page a expiré (le formulaire réaffiché en donne un neuf)
+
+TURNSTILE_VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify"
+
+
+def make_form_token(started_at=None):
+    """Jeton signé contenant l'heure (secondes epoch) d'affichage du formulaire."""
+    return signing.dumps({"t": time.time() if started_at is None else started_at}, salt=FORM_TOKEN_SALT)
+
+
+def turnstile_enabled():
+    return bool(settings.TURNSTILE_SITE_KEY and settings.TURNSTILE_SECRET_KEY)
+
+
+def verify_turnstile(token, remote_ip=""):
+    """Vérifie un jeton Cloudflare Turnstile auprès de Cloudflare.
+
+    Renvoie True / False ; None si Cloudflare n'a pas pu répondre (le formulaire
+    passe alors, les autres filtres restant actifs : un visiteur ne peut pas
+    provoquer cette panne, et on ne perd pas un vrai client pendant un incident).
+    """
+    payload = {"secret": settings.TURNSTILE_SECRET_KEY, "response": token}
+    if remote_ip:
+        payload["remoteip"] = remote_ip
+    data = urllib.parse.urlencode(payload).encode()
+    try:
+        with urllib.request.urlopen(TURNSTILE_VERIFY_URL, data=data, timeout=5) as resp:
+            result = json.load(resp)
+    except (urllib.error.URLError, TimeoutError, ValueError) as exc:
+        logger.error("Turnstile injoignable, formulaire accepté sans captcha : %s", exc)
+        return None
+    if not result.get("success"):
+        logger.info("Turnstile refusé : %s", result.get("error-codes"))
+    return bool(result.get("success"))
 
 
 # Blacklist simple (tu peux déplacer en settings.py plus tard)
@@ -63,7 +113,7 @@ class ContactForm(forms.ModelForm):
     # Honeypot (champ caché)
     website = forms.CharField(required=False)
 
-    # Timestamp pour vérifier si la soumission est trop rapide
+    # Jeton signé (heure d'affichage), rempli par JavaScript : voir make_form_token
     form_started_at = forms.CharField(required=False, widget=forms.HiddenInput())
 
     class Meta:
@@ -107,6 +157,10 @@ class ContactForm(forms.ModelForm):
             "style": "position:absolute;left:-9999px;opacity:0;height:0;width:0;",
             "aria-hidden": "true",
         })
+
+        # Jeton neuf à chaque affichage (y compris après une erreur de saisie)
+        self.form_token = make_form_token()
+        self.turnstile_site_key = settings.TURNSTILE_SITE_KEY if turnstile_enabled() else ""
 
     def clean_name(self):
         name = (self.cleaned_data.get("name") or "").strip()
@@ -164,9 +218,19 @@ class ContactForm(forms.ModelForm):
             "make money online", "work from home", "passive income",
             "nigerian prince", "lottery winner",
             "cheap followers", "buy followers", "instagram followers",
+            # Prospection automatisée ("reply YES", "unsubscribe")
+            "unsubscribe", "reply yes", "reply with yes", "free trial",
+            # Contenu adulte
+            "onlyfans", "porn", "nudes",
         ]
         if any(keyword in lower_msg for keyword in spam_keywords):
             raise forms.ValidationError("Message détecté comme spam.")
+
+        # Balises HTML / BBCode : un visiteur n'en écrit pas, les robots à liens si.
+        # Pas d'espace après "<" (comme en HTML) : "a < b et c > d" reste permis. Aucun
+        # quantificateur ambigu (temps linéaire, pas de ReDoS sur "<" + milliers d'espaces).
+        if re.search(r"</?[a-z][a-z0-9]*(?:\s[^<>]*)?>|\[/?(?:url|link|img)\b|href\s*=", lower_msg):
+            raise forms.ValidationError("Le message ne doit pas contenir de code HTML.")
 
         # Trop de liens => suspect
         links_count = len(re.findall(r"https?://|www\.", lower_msg))
@@ -194,6 +258,10 @@ class ContactForm(forms.ModelForm):
         # Validation précise de la chaîne entière
         if not re.fullmatch(r"\+?[\d\s\-]{7,20}", phone):
             raise forms.ValidationError("Numéro de téléphone invalide.")
+
+        # Numéro bidon des robots (ex. +79990000000) : 6 chiffres identiques d'affilée
+        if re.search(r"(\d)\1{5,}", re.sub(r"\D", "", phone)):
+            raise forms.ValidationError("Numéro de téléphone invalide.")
         return phone
 
     def clean_website(self):
@@ -217,18 +285,25 @@ class ContactForm(forms.ModelForm):
                 )
             cache.set(cache_key, submissions + 1, RATE_LIMIT_WINDOW)
 
-        # Vérification "soumission trop rapide"
-        started_at = (cleaned_data.get("form_started_at") or "").strip()
-        if started_at:
-            try:
-                started_ts = float(started_at)
-                now_ts = timezone.now().timestamp()
-                elapsed = now_ts - started_ts
+        # Jeton signé : obligatoire (avant, un robot qui ne l'envoyait pas passait)
+        token = (cleaned_data.get("form_started_at") or "").strip()
+        try:
+            elapsed = time.time() - float(signing.loads(token, salt=FORM_TOKEN_SALT)["t"])
+        except (signing.BadSignature, KeyError, TypeError, ValueError):
+            raise ValidationError(
+                "Envoi refusé : activez JavaScript, rechargez la page puis réessayez."
+            )
+        if elapsed > FORM_MAX_AGE:
+            raise ValidationError("La page a expiré : renvoyez le formulaire.")
+        if elapsed < FORM_MIN_SECONDS:
+            raise ValidationError("Soumission trop rapide. Veuillez réessayer.")
 
-                # Si soumis en moins de 3 secondes => suspect
-                if elapsed < 3:
-                    raise ValidationError("Soumission trop rapide. Veuillez réessayer.")
-            except (TypeError, ValueError):
-                pass
+        # Cloudflare Turnstile (si les clés sont configurées), en dernier : un appel
+        # réseau seulement pour un envoi qui a passé tous les autres filtres
+        if turnstile_enabled() and not self.errors:
+            captcha = (self.data.get("cf-turnstile-response") or "").strip()
+            ip = get_client_ip(self.request) if self.request else ""
+            if not captcha or verify_turnstile(captcha, ip) is False:
+                raise ValidationError("Vérification anti-robot échouée. Veuillez réessayer.")
 
         return cleaned_data

@@ -58,8 +58,10 @@ server {
     # qu'apres consentement (bandeau cookies). Cloudflare Web Analytics (balise injectee par
     # Cloudflare, sans cookie) est autorisee aussi : static.cloudflareinsights.com pour son script
     # (cette politique n'a pas de nonce). Elle envoie ses mesures vers /cdn-cgi/rum sur ce domaine :
-    # connect-src 'self' suffit.
-    add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://static.cloudflareinsights.com https://fonts.googleapis.com https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-ancestors 'none';" always;
+    # connect-src 'self' suffit. Cloudflare Turnstile (captcha du formulaire de contact) :
+    # https://challenges.cloudflare.com en script-src et frame-src, a appliquer sur le serveur
+    # AVANT de mettre TURNSTILE_SITE_KEY / TURNSTILE_SECRET_KEY dans .env.
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://static.cloudflareinsights.com https://fonts.googleapis.com https://fonts.gstatic.com https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-ancestors 'none';" always;
 
     # Logs
     access_log /var/www/horusglobalservices/horusglobalservices/logs/nginx-access.log;

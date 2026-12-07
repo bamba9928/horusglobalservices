@@ -7,6 +7,7 @@ import re
 import shutil
 import sys
 import tempfile
+import time
 from html.parser import HTMLParser
 from io import BytesIO, StringIO
 
@@ -31,7 +32,7 @@ from django_ckeditor_5.fields import CKEditor5Field
 from config.mailers import build_mailers
 
 from .article_cleanup import clean_article_html
-from .forms import ContactForm
+from .forms import ContactForm, make_form_token
 from .models import Article, Contact, LegalPage, Project
 from .views import MARQUEE_MIN_CARDS
 
@@ -41,6 +42,11 @@ TEMPLATES_DIR = Path(settings.BASE_DIR) / "templates"
 # FileBasedCache de la config, ce compteur survivait entre deux executions des tests
 # (le 6e passage de la journee echouait) : cache en memoire, vide a chaque test.
 LOCMEM_CACHE = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
+
+
+def _form_token(age=10):
+    """Jeton de formulaire tel que la page l'aurait donné il y a `age` secondes."""
+    return make_form_token(time.time() - age)
 
 
 def _template_files():
@@ -55,6 +61,7 @@ class ContactFormTests(TestCase):
             data={
                 "name": "  Alice Ndiaye  ",
                 "email": "alice@example.com",
+                "form_started_at": _form_token(),
                 "phone": "  +221 77 123 45 67  ",
                 "message": "  Besoin d'un audit sécurité complet.  ",
             }
@@ -72,6 +79,7 @@ class ContactFormTests(TestCase):
             data={
                 "name": "Alice Ndiaye",
                 "email": "alice@example.com",
+                "form_started_at": _form_token(),
                 "phone": "invalid-phone",
                 "message": "Besoin d'un audit sécurité complet.",
             }
@@ -94,6 +102,7 @@ class ContactViewTests(TestCase):
                 "request_type": "audit",
                 "name": "Alice Ndiaye",
                 "email": "alice@example.com",
+                "form_started_at": _form_token(),
                 "phone": "+221771234567",
                 "message": "Bonjour, je souhaite un audit applicatif complet.",
             },
@@ -120,6 +129,7 @@ class ContactViewTests(TestCase):
         valid = {
             "name": "Alice\nNdiaye",
             "email": "alice@example.com",
+            "form_started_at": _form_token(),
             "phone": "+221771234567",
             "message": "Bonjour, je souhaite un audit applicatif complet.",
         }
@@ -145,6 +155,7 @@ class ContactViewTests(TestCase):
         data = {
             "name": "Alice Ndiaye",
             "email": "alice@example.com",
+            "form_started_at": _form_token(),
             "phone": "+221771234567",
             "message": "Bonjour, je souhaite un audit applicatif complet.",
         }
@@ -164,6 +175,143 @@ class ContactViewTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Mode audit prioritaire activé")
         self.assertContains(response, "audit complet")
+
+
+@override_settings(CACHES=LOCMEM_CACHE, TURNSTILE_SITE_KEY="", TURNSTILE_SECRET_KEY="")
+class ContactAntiSpamTests(TestCase):
+    """Spams réellement reçus en novembre-décembre 2026 (admin, Messages de contact)."""
+
+    VALID = {
+        "name": "Alice Ndiaye",
+        "email": "alice@example.com",
+        "phone": "+221771234567",
+        "message": "Bonjour, je souhaite un devis pour une application mobile.",
+    }
+
+    def setUp(self):
+        cache.clear()
+
+    def _form(self, **overrides):
+        data = {**self.VALID, "form_started_at": _form_token(), **overrides}
+        return ContactForm(data=data)
+
+    def test_real_spam_samples_are_rejected(self):
+        samples = {
+            "lien HTML": {"message": "<a href=https://exemple.test/>VIDEO FOR SALE</a>"},
+            "balises": {"message": "<b>Pleasure paradise</b> - <b>Grab your discounts now!</b>"},
+            "BBCode": {"message": "Great site [url=https://exemple.test]click[/url] thanks"},
+            "reply YES": {"message": "Want a free audit of your site? Reply YES and I'll send details."},
+            "unsubscribe": {"message": "Need engineers 24/7? If not, reply unsubscribe to opt out."},
+            "téléphone bidon": {"phone": "+79990000000"},
+        }
+        for label, overrides in samples.items():
+            with self.subTest(label):
+                self.assertFalse(self._form(**overrides).is_valid())
+
+    def test_ordinary_requests_still_pass(self):
+        for message in (
+            "Mon site actuel est https://exemple.sn, je veux une refonte en < 2 mois.",
+            "Bonjour, budget 3 > 2 millions ? Merci de me rappeler au +221 77 000 12 34.",
+            "Il faut que le délai a < b et que le coût c > d, merci <3",
+        ):
+            with self.subTest(message):
+                form = self._form(message=message)
+                self.assertTrue(form.is_valid(), form.errors)
+
+    def test_html_filter_is_not_vulnerable_to_redos(self):
+        # Alerte CodeQL : l'ancienne regex prenait ~3 s sur "<" + 20 000 espaces
+        for message in ("<" + " " * 50000 + "x", "<a" + " " * 50000, "</" * 25000):
+            with self.subTest(message[:3]):
+                started = time.perf_counter()
+                self._form(message=message).is_valid()
+                self.assertLess(time.perf_counter() - started, 1)
+
+    def test_form_token_is_required_signed_and_not_too_fresh(self):
+        cases = {
+            "absent (robot sans JavaScript)": "",
+            "ancien format falsifiable": str(time.time() - 60),
+            "signature forgée": _form_token()[:-3] + "abc",
+            "envoyé en 1 seconde": _form_token(age=1),
+            "page vieille de 7 heures": _form_token(age=7 * 3600),
+        }
+        for label, token in cases.items():
+            with self.subTest(label):
+                form = self._form(form_started_at=token)
+                self.assertFalse(form.is_valid())
+                self.assertTrue(form.non_field_errors())
+
+    def test_page_hands_out_the_token_for_javascript_only(self):
+        html = self.client.get(reverse("contact")).content.decode()
+
+        self.assertIn('<input type="hidden" name="form_started_at" value="">', html)
+        token = re.search(r'data-form-token="([^"]+)"', html).group(1)
+        self.assertIn("form.dataset.formToken", html)
+
+        real_time = time.time
+        with patch("core.forms.time.time", lambda: real_time() + 10), patch("core.views.send_mail"):
+            self.client.post(reverse("contact"), {**self.VALID, "form_started_at": token})
+        self.assertEqual(Contact.objects.count(), 1)
+
+    def test_turnstile_is_off_without_keys(self):
+        html = self.client.get(reverse("contact")).content.decode()
+        self.assertNotIn("cf-turnstile", html)
+        self.assertNotIn("challenges.cloudflare.com", html)
+        self.assertTrue(self._form().is_valid())
+
+
+@override_settings(CACHES=LOCMEM_CACHE, TURNSTILE_SITE_KEY="site-key", TURNSTILE_SECRET_KEY="secret")
+class ContactTurnstileTests(TestCase):
+    def setUp(self):
+        cache.clear()
+
+    def _post(self, **extra):
+        data = {**ContactAntiSpamTests.VALID, "form_started_at": _form_token(), **extra}
+        with patch("core.views.send_mail"):
+            return self.client.post(reverse("contact"), data, HTTP_X_REAL_IP="203.0.113.7")
+
+    def test_widget_and_script_are_rendered(self):
+        html = self.client.get(reverse("contact")).content.decode()
+        self.assertIn('class="cf-turnstile" data-sitekey="site-key"', html)
+        self.assertIn("https://challenges.cloudflare.com/turnstile/v0/api.js", html)
+
+    def test_missing_or_refused_captcha_is_rejected(self):
+        self._post()
+        with patch("core.forms.verify_turnstile", return_value=False):
+            self._post(**{"cf-turnstile-response": "jeton-refuse"})
+        self.assertEqual(Contact.objects.count(), 0)
+
+    def test_valid_captcha_is_accepted_with_visitor_ip(self):
+        with patch("core.forms.verify_turnstile", return_value=True) as verify:
+            self._post(**{"cf-turnstile-response": "jeton-ok"})
+        verify.assert_called_once_with("jeton-ok", "203.0.113.7")
+        self.assertEqual(Contact.objects.count(), 1)
+
+    def test_cloudflare_outage_does_not_lose_real_clients(self):
+        with patch("core.forms.verify_turnstile", return_value=None):
+            self._post(**{"cf-turnstile-response": "jeton"})
+        self.assertEqual(Contact.objects.count(), 1)
+
+    def test_verify_turnstile_reads_cloudflare_answer(self):
+        from urllib.error import URLError
+
+        from .forms import verify_turnstile
+
+        def answer(body):
+            response = BytesIO(json.dumps(body).encode())
+            return patch("core.forms.urllib.request.urlopen", return_value=response)
+
+        with answer({"success": True}) as urlopen:
+            self.assertIs(verify_turnstile("tok", "203.0.113.7"), True)
+        sent = urlopen.call_args.kwargs["data"].decode()
+        self.assertIn("secret=secret", sent)
+        self.assertIn("response=tok", sent)
+        self.assertIn("remoteip=203.0.113.7", sent)
+
+        with answer({"success": False, "error-codes": ["invalid-input-response"]}):
+            self.assertIs(verify_turnstile("tok"), False)
+
+        with patch("core.forms.urllib.request.urlopen", side_effect=URLError("down")):
+            self.assertIsNone(verify_turnstile("tok"))
 
 class TemplateSanityTests(SimpleTestCase):
     def test_no_multiline_django_comments(self):
@@ -726,7 +874,8 @@ class ContactMailDeliveryTests(TestCase):
         response = self.client.post(
             reverse("contact"),
             {"name": "Alice Ndiaye", "email": "alice@example.com", "phone": "+221771234567",
-             "message": "Bonjour, je souhaite un devis pour une application."},
+             "message": "Bonjour, je souhaite un devis pour une application.",
+             "form_started_at": _form_token()},
             follow=True,
         )
 

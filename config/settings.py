@@ -454,6 +454,20 @@ CSP_DIRECTIVES = {
     "form-action": ["'self'"],
     "frame-ancestors": ["'none'"],
 }
+
+# ------------------------------------------------------------
+# Cloudflare Turnstile (captcha du formulaire de contact) — voir core/forms.py
+# Inactif tant que les deux cles ne sont pas dans .env. AVANT de les y mettre, la CSP
+# nginx du serveur doit autoriser https://challenges.cloudflare.com en script-src et
+# frame-src (les deux politiques s'additionnent : voir le fichier nginx du depot).
+# ------------------------------------------------------------
+TURNSTILE_SITE_KEY = os.getenv("TURNSTILE_SITE_KEY", "").strip()
+TURNSTILE_SECRET_KEY = os.getenv("TURNSTILE_SECRET_KEY", "").strip()
+CSP_TURNSTILE_SRC = ["https://challenges.cloudflare.com"]
+if TURNSTILE_SITE_KEY and TURNSTILE_SECRET_KEY:
+    CSP_DIRECTIVES["script-src"] += CSP_TURNSTILE_SRC
+    CSP_DIRECTIVES["frame-src"] = ["'self'", *CSP_TURNSTILE_SRC]
+
 # Page 500 autonome (templates/500.html) : <style> en ligne, rien d'autre.
 CSP_SERVER_ERROR_DIRECTIVES = {
     "default-src": ["'none'"],
