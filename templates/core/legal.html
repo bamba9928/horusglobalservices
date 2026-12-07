@@ -1,4 +1,11 @@
 {% extends "core/base.html" %}
+{# Titre et description propres a chaque page : sans eux, les trois pages reprenaient ceux de l'accueil #}
+{% block title %}{{ page.get_title_display }} | Horus Global{% endblock %}
+{% block description %}{{ page.get_title_display }} du site horuservices.cloud édité par Horus Global Services.{% endblock %}
+{% block og_title %}{{ page.get_title_display }} · Horus Global Services{% endblock %}
+{% block og_description %}{{ page.get_title_display }} du site horuservices.cloud édité par Horus Global Services.{% endblock %}
+{% block twitter_title %}{{ page.get_title_display }} · Horus Global Services{% endblock %}
+{% block twitter_description %}{{ page.get_title_display }} du site horuservices.cloud édité par Horus Global Services.{% endblock %}
 {% block content %}
 <div class="max-w-4xl mx-auto px-4 py-12">
     <h1 class="text-3xl font-bold mb-6">{{ page.get_title_display }}</h1>
