@@ -1,0 +1,30 @@
+{% autoescape off %}{# Texte brut (text/plain) : pas d'echappement HTML. Format : https://llmstxt.org #}# Horus Global Services
+
+> Studio d'ingénierie logicielle de Bamba Dieng, basé au Sénégal. Conception, déploiement et maintenance d'applications métier sécurisées en Django pour l'assurance et les PME d'Afrique de l'Ouest : gestion, paiements Wave et Orange Money, API, DevOps et audit de sécurité.
+
+Interventions en français, au Sénégal et à distance. Pour un devis ou un audit, utiliser la page Contact.
+
+## Pages principales
+
+- [Accueil]({{ SITE_URL }}/): présentation, réalisations récentes et derniers articles.
+- [Services]({{ SITE_URL }}/services/): applications métier sur mesure, API REST, landing pages, audit de sécurité et performance.
+- [À propos]({{ SITE_URL }}/a-propos/): Bamba Dieng, fondateur, développeur Django et sécurité.
+- [Compétences]({{ SITE_URL }}/competences/): Python, Django, PostgreSQL, Docker, CI/CD, Rust, Go, TypeScript.
+- [Réalisations]({{ SITE_URL }}/portfolio/): projets livrés pour des clients.
+- [Blog]({{ SITE_URL }}/blog/): articles techniques (Django, sécurité, DevOps, API).
+- [Contact]({{ SITE_URL }}/contact/): demande de devis ou d'audit, réponse sous 24 h.
+{% if projects %}
+## Réalisations
+{% for title, url, description in projects %}
+- [{{ title }}]({{ url }}){% if description %}: {{ description }}{% endif %}{% endfor %}
+{% endif %}{% if articles %}
+## Articles
+{% for title, url, summary in articles %}
+- [{{ title }}]({{ url }}){% if summary %}: {{ summary }}{% endif %}{% endfor %}
+{% endif %}
+## Optional
+{% for title, url in legal_pages %}
+- [{{ title }}]({{ url }}){% endfor %}
+- [Flux RSS des articles]({{ SITE_URL }}/feed.xml)
+- [Plan du site]({{ SITE_URL }}/sitemap.xml)
+{% endautoescape %}

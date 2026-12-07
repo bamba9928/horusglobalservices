@@ -2,6 +2,8 @@
 
 {% block title %}{% if query %}Recherche : {{ query }}{% else %}Recherche{% endif %} — Horus Global Services{% endblock %}
 {% block description %}Recherchez parmi nos articles, projets et ressources techniques.{% endblock %}
+{# Pages de resultats : utiles aux visiteurs, pas aux moteurs (contenu variable et mince) #}
+{% block robots %}noindex, follow{% endblock %}
 
 {% block content %}
 <section class="relative pt-24 pb-16 md:pt-32 md:pb-24 px-6 md:px-12 text-center overflow-hidden">

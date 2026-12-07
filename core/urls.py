@@ -14,5 +14,6 @@ urlpatterns = [
     path('contact/', views.contact, name='contact'),
     path('recherche/', views.search, name='search'),
     path('feed.xml', LatestArticlesFeed(), name='article_feed'),
+    path('llms.txt', views.llms_txt, name='llms_txt'),
     path('legal/<slug:slug>/', views.legal_page_detail, name='legal_page'),
 ]

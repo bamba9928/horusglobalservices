@@ -8,19 +8,19 @@
 {% block og_type %}article{% endblock %}
 {% block og_title %}{{ article.title }}{% endblock %}
 {% block og_description %}{{ article.summary|truncatechars:200 }}{% endblock %}
-{% block og_image %}{% if article.image %}{{ request.scheme }}://{{ request.get_host }}{{ article.image.url }}{% else %}{{ request.scheme }}://{{ request.get_host }}{% static 'core/og-image.png' %}{% endif %}{% endblock %}
-{% block og_image_secure %}{% if article.image %}{{ request.scheme }}://{{ request.get_host }}{{ article.image.url }}{% else %}{{ request.scheme }}://{{ request.get_host }}{% static 'core/og-image.jpg' %}{% endif %}{% endblock %}
+{% block og_image %}{% if article.image %}{{ SITE_URL }}{{ article.image.url }}{% else %}{{ SITE_URL }}{% static 'core/og-image.png' %}{% endif %}{% endblock %}
+{% block og_image_secure %}{% if article.image %}{{ SITE_URL }}{{ article.image.url }}{% else %}{{ SITE_URL }}{% static 'core/og-image.jpg' %}{% endif %}{% endblock %}
 
 {# Twitter Card — meta spécifiques à l'article #}
 {% block twitter_title %}{{ article.title }}{% endblock %}
 {% block twitter_description %}{{ article.summary|truncatechars:200 }}{% endblock %}
-{% block twitter_image %}{% if article.image %}{{ request.scheme }}://{{ request.get_host }}{{ article.image.url }}{% else %}{{ request.scheme }}://{{ request.get_host }}{% static 'core/og-image.jpg' %}{% endif %}{% endblock %}
+{% block twitter_image %}{% if article.image %}{{ SITE_URL }}{{ article.image.url }}{% else %}{{ SITE_URL }}{% static 'core/og-image.jpg' %}{% endif %}{% endblock %}
 
 {# Meta article OG + JSON-LD BlogPosting #}
 {% block extra_head %}
-<meta property="article:published_time" content="{{ article.created_at|date:'Y-m-d\TH:i:sO' }}">
-<meta property="article:modified_time" content="{{ article.updated_at|date:'Y-m-d\TH:i:sO' }}">
-<meta property="article:author" content="Horus Global Services">
+<meta property="article:published_time" content="{{ article.created_at|date:'c' }}">
+<meta property="article:modified_time" content="{{ article.updated_at|date:'c' }}">
+<meta property="article:author" content="{{ SITE_URL }}{% url 'about' %}">
 {% if article.category %}<meta property="article:section" content="{{ article.category }}">{% endif %}
 <script type="application/ld+json">
 {
@@ -28,25 +28,28 @@
   "@type": "BlogPosting",
   "headline": "{{ article.title|escapejs }}",
   "description": "{{ article.summary|truncatechars:200|escapejs }}",
-  {% if article.image %}"image": "{{ request.scheme }}://{{ request.get_host }}{{ article.image.url }}",{% endif %}
-  "datePublished": "{{ article.created_at|date:'Y-m-d\TH:i:sO' }}",
-  "dateModified": "{{ article.updated_at|date:'Y-m-d\TH:i:sO' }}",
+  {% if article.image %}"image": "{{ SITE_URL }}{{ article.image.url }}",{% endif %}
+  "datePublished": "{{ article.created_at|date:'c' }}",
+  "dateModified": "{{ article.updated_at|date:'c' }}",
+  "inLanguage": "fr",
   "author": {
-    "@type": "Organization",
-    "name": "Horus Global Services",
-    "url": "{{ request.scheme }}://{{ request.get_host }}"
+    "@type": "Person",
+    "@id": "{{ SITE_URL }}{% url 'about' %}#person",
+    "name": "Bamba Dieng",
+    "url": "{{ SITE_URL }}{% url 'about' %}"
   },
   "publisher": {
     "@type": "Organization",
+    "@id": "{{ SITE_URL }}/#organization",
     "name": "Horus Global Services",
     "logo": {
       "@type": "ImageObject",
-      "url": "{{ request.scheme }}://{{ request.get_host }}{% static 'core/og-image.png' %}"
+      "url": "{{ SITE_URL }}{% static 'core/og-image.png' %}"
     }
   },
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "{{ request.build_absolute_uri }}"
+    "@id": "{{ canonical_url }}"
   }
 }
 </script>
@@ -159,7 +162,7 @@
             {# Partage Social Fonctionnel #}
             <div class="flex gap-2">
                 {# Facebook #}
-                <a href="https://www.facebook.com/sharer/sharer.php?u={{ request.build_absolute_uri }}"
+                <a href="https://www.facebook.com/sharer/sharer.php?u={{ canonical_url }}"
                    target="_blank"
                    rel="noopener"
                    class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-blue-500 hover:bg-blue-500/10 transition-colors"
@@ -168,7 +171,7 @@
                 </a>
 
                 {# Twitter / X #}
-                <a href="https://twitter.com/intent/tweet?url={{ request.build_absolute_uri }}&text={{ article.title|urlencode }}"
+                <a href="https://twitter.com/intent/tweet?url={{ canonical_url }}&text={{ article.title|urlencode }}"
                    target="_blank"
                    rel="noopener"
                    class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-blue-400 hover:bg-blue-400/10 transition-colors"
@@ -177,7 +180,7 @@
                 </a>
 
                 {# LinkedIn #}
-                <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ request.build_absolute_uri }}"
+                <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ canonical_url }}"
                    target="_blank"
                    rel="noopener"
                    class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-blue-600 hover:bg-blue-600/10 transition-colors"
@@ -186,7 +189,7 @@
                 </a>
 
                 {# WhatsApp #}
-                <a href="https://api.whatsapp.com/send?text={{ article.title|urlencode }}%20{{ request.build_absolute_uri }}"
+                <a href="https://api.whatsapp.com/send?text={{ article.title|urlencode }}%20{{ canonical_url }}"
                    target="_blank"
                    rel="noopener"
                    class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-green-400 hover:bg-green-400/10 transition-colors"
@@ -195,7 +198,7 @@
                 </a>
 
                 {# Email #}
-                <a href="mailto:?subject={{ article.title|urlencode }}&body={{ article.title|urlencode }}%20-%20{{ request.build_absolute_uri }}"
+                <a href="mailto:?subject={{ article.title|urlencode }}&body={{ article.title|urlencode }}%20-%20{{ canonical_url }}"
                    class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-orange-400 hover:bg-orange-400/10 transition-colors"
                    title="Partager par Email">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>

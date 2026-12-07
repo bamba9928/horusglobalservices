@@ -1,7 +1,7 @@
 {% extends "core/base.html" %}
 
-{% block title %}{{ project.title }} — Portfolio{% endblock %}
-{% block description %}{{ project.description|truncatewords:30 }}{% endblock %}
+{% block title %}{{ project.title }} — Réalisation | Horus Global{% endblock %}
+{% block description %}{{ project.description|striptags|truncatechars:160 }}{% endblock %}
 
 {% block content %}
 {# --- BACKGROUND --- #}
