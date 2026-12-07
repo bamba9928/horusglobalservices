@@ -1457,3 +1457,85 @@ class ArticleTypographyTests(TestCase):
 
         self.assertIn("prose-invert", html)
         self.assertIn("prose-blockquote:not-italic", html)
+
+
+class DarkThemeAndIconsTests(TestCase):
+    """Mode sombre noir, icones SVG inline (core/templatetags/icons.py), aucun emoji affiche."""
+
+    # Pictogrammes emoji ; U+2713 (coche typographique) n'en fait pas partie.
+    EMOJI = re.compile("[\U0001F300-\U0001FAFF☀-✒✔-➿⭐]")
+
+    @classmethod
+    def setUpTestData(cls):
+        _make_article(
+            "a",
+            title="\U0001F680 Deployer",
+            summary="⚡ Rapide",
+            content="<h2>⚙️ 1. Serveur</h2><blockquote><p>⚠️ <strong>Piege</strong> → ok</p></blockquote>",
+        )
+        _make_project("p", title="\U0001F4BC Projet", description="\U0001F680 Lancement ✓", is_featured=True)
+
+    def render(self, source, **context):
+        from django.template import Context, Template
+
+        return Template("{% load icons %}" + source).render(Context(context))
+
+    def test_icon_tag_renders_inline_lucide_and_brand_svgs(self):
+        lucide = self.render('{% icon "zap" "w-5 h-5" %}')
+        brand = self.render('{% icon "python" "w-8 h-8" %}')
+
+        self.assertIn('<svg class="w-5 h-5"', lucide)
+        self.assertIn('stroke="currentColor"', lucide)
+        self.assertIn('aria-hidden="true"', lucide)
+        self.assertIn('fill="currentColor"', brand)
+        self.assertIn("<path d=", brand)
+
+    def test_icon_tag_with_label_is_announced(self):
+        html = self.render('{% icon "lock-keyhole" label="Sécurité" %}')
+
+        self.assertIn('role="img" aria-label="Sécurité"', html)
+        self.assertNotIn("aria-hidden", html)
+
+    def test_unknown_icon_fails_loudly(self):
+        from django.template import TemplateSyntaxError
+
+        with self.assertRaises(TemplateSyntaxError):
+            self.render('{% icon "inexistante" %}')
+
+    def test_sans_emoji_keeps_typography(self):
+        out = self.render(
+            "{{ v|sans_emoji }}", v="⚠️ Attention → ✓ • — \U0001F468‍\U0001F4BB fin"
+        )
+
+        self.assertEqual(out, "Attention → ✓ • — fin")
+
+    def test_public_pages_show_no_emoji(self):
+        urls = [
+            reverse("home"), reverse("about"), reverse("services"), reverse("skills"), reverse("portfolio"),
+            reverse("blog"), reverse("contact"), reverse("search") + "?q=Deployer", reverse("search") + "?q=Projet",
+            reverse("article_detail", args=["a"]),
+            reverse("project_detail", args=["p"]), "/page-introuvable/",
+        ]
+        for url in urls:
+            with self.subTest(url=url):
+                html = self.client.get(url).content.decode()
+                self.assertEqual(self.EMOJI.findall(html), [])
+
+    def test_article_content_keeps_its_text_without_emoji(self):
+        html = self.client.get(reverse("article_detail", args=["a"])).content.decode()
+
+        self.assertIn("<h2>1. Serveur</h2>", html)
+        self.assertIn("<strong>Piege</strong> → ok", html)
+
+    def test_theme_is_black_with_neutral_text(self):
+        source = (Path(settings.BASE_DIR) / "static" / "src" / "input.css").read_text(encoding="utf-8")
+        base = (TEMPLATES_DIR / "core" / "base.html").read_text(encoding="utf-8")
+
+        self.assertIn("--color-dark:   #0a0a0a;", source)
+        self.assertIn("--color-gray-400: #a3a3a3;", source)
+        self.assertNotIn("--color-white:", source)
+        self.assertIn('<meta name="theme-color" content="#0a0a0a">', base)
+        for old in ("#16120e", "#1f1a15", "#f0ece4", "#f7f2ea"):
+            for path in [*_template_files(), Path(settings.BASE_DIR) / "static" / "src" / "input.css"]:
+                with self.subTest(couleur=old, fichier=path.name):
+                    self.assertNotIn(old, path.read_text(encoding="utf-8"))

@@ -1,5 +1,5 @@
 <!doctype html>
-{% load static seo %}
+{% load static seo icons %}
 <html lang="fr" class="scroll-smooth">
 <head>
   <meta charset="utf-8">
@@ -18,7 +18,7 @@
     <meta name="robots" content="{% block robots %}index, follow{% endblock %}">
     <meta name="msvalidate.01" content="5A7026FF3A5B42258F0C8394DC3820BC" />
     <link rel="canonical" href="{% block canonical %}{{ canonical_url }}{% endblock %}">
-    <meta name="theme-color" content="#16120e">
+    <meta name="theme-color" content="#0a0a0a">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="application-name" content="Horus Global Services">
@@ -134,10 +134,10 @@
                     'xs': '475px',
                   },
                   colors: {
-                    dark:   '#16120e',
-                    card:   '#1f1a15',
-                    border: '#2e271f',
-                    muted:  '#b3a898',
+                    dark:   '#0a0a0a',
+                    card:   '#141414',
+                    border: '#262626',
+                    muted:  '#a3a3a3',
                     accent: '#d6a249',
                   },
                   fontFamily: {
@@ -208,11 +208,11 @@
           /* Hauteur réservée en haut de <main> : toujours l'empilement complet, pour que
              le contenu ne saute pas quand l'empilement se replie (html.stack-compact). */
           --stack-full: calc(var(--marquee-h) + var(--gap) + var(--safe-top) + var(--header-h) + var(--platforms-h));
-          --bg:         #16120e;
-          --fg:         #f0ece4;
-          --muted:      rgba(240,236,228,.70);
+          --bg:         #0a0a0a;
+          --fg:         #f5f5f5;
+          --muted:      rgba(245,245,245,.70);
           --accent:     #d6a249;
-          --dark:       #16120e;
+          --dark:       #0a0a0a;
           --section-py: 3rem;
           --container-px: 1rem;
         }
@@ -352,8 +352,8 @@
         }
 
         #site-header.scrolled {
-          background: rgba(22,18,14,.90);
-          border-bottom-color: #2e271f;
+          background: rgba(10,10,10,.90);
+          border-bottom-color: #262626;
           box-shadow: 0 4px 30px rgba(0,0,0,.5);
           backdrop-filter: blur(12px);
           -webkit-backdrop-filter: blur(12px);
@@ -361,12 +361,12 @@
 
         @media (min-width: 768px) {
           #site-header.scrolled {
-            background: rgba(22,18,14,.85);
+            background: rgba(10,10,10,.85);
           }
         }
 
         @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-          #site-header.scrolled { background: rgba(22,18,14,.98); }
+          #site-header.scrolled { background: rgba(10,10,10,.98); }
         }
 
         /* ---- 2e header fixe : barre plateformes ---- */
@@ -379,9 +379,9 @@
           z-index: 30; /* sous #mobile-overlay (40) et #mobile-menu (50) */
           display: flex;
           align-items: center;
-          background: rgba(22,18,14,.92);
+          background: rgba(10,10,10,.92);
           border-top: 1px solid rgba(255,255,255,.05);
-          border-bottom: 1px solid #2e271f;
+          border-bottom: 1px solid #262626;
           backdrop-filter: blur(12px);
           -webkit-backdrop-filter: blur(12px);
           contain: layout style;
@@ -389,7 +389,7 @@
         }
 
         @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-          #platforms-bar { background: rgba(22,18,14,.98); }
+          #platforms-bar { background: rgba(10,10,10,.98); }
         }
 
         #platforms-bar .platforms-inner {
@@ -413,7 +413,7 @@
           font-weight: 700;
           letter-spacing: .12em;
           text-transform: uppercase;
-          color: rgba(240,236,228,.45);
+          color: rgba(245,245,245,.45);
           margin-right: auto;
           white-space: nowrap;
         }
@@ -439,7 +439,7 @@
           text-decoration: none;
           border: 1px solid rgba(255,255,255,.10);
           background: rgba(255,255,255,.04);
-          color: #f0ece4;
+          color: #f5f5f5;
           transition: transform .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease, color .2s ease;
           touch-action: manipulation;
         }
@@ -565,9 +565,9 @@
           will-change: transform, opacity;
 
           background:
-            radial-gradient(800px 300px at 50% 0%,  rgba(214,162,73,.18),  transparent 55%),
-            radial-gradient(700px 300px at 80% 10%, rgba(184,87,46,.12), transparent 60%),
-            linear-gradient(to bottom, #18140f, #120f0b);
+            radial-gradient(800px 300px at 50% 0%,  rgba(255,255,255,.06),  transparent 55%),
+            radial-gradient(700px 300px at 80% 10%, rgba(255,255,255,.03), transparent 60%),
+            linear-gradient(to bottom, #0f0f0f, #080808);
 
           border-bottom: 1px solid rgba(255,255,255,.10);
           box-shadow: 0 30px 70px -25px rgba(0,0,0,.85);
@@ -850,20 +850,20 @@
            ancienne. Valeurs identiques a celles du theme.
            ------------------------------------------------------------------- */
         .text-accent { color: #d6a249; }
-        .text-muted  { color: #b3a898; }
-        .text-dark   { color: #16120e; }
+        .text-muted  { color: #a3a3a3; }
+        .text-dark   { color: #0a0a0a; }
 
         .bg-accent      { background-color: #d6a249; }
         .bg-accent\/5   { background-color: rgba(214,162,73,.05); }
         .bg-accent\/10  { background-color: rgba(214,162,73,.10); }
         .bg-accent\/50  { background-color: rgba(214,162,73,.50); }
 
-        .hover\:text-dark:hover           { color: #16120e; }
-        .focus\:text-dark:focus           { color: #16120e; }
+        .hover\:text-dark:hover           { color: #0a0a0a; }
+        .focus\:text-dark:focus           { color: #0a0a0a; }
         .hover\:border-accent\/30:hover   { border-color: rgba(214,162,73,.30); }
 
         .group:hover .group-hover\:text-accent { color: #d6a249; }
-        .group:hover .group-hover\:text-dark   { color: #16120e; }
+        .group:hover .group-hover\:text-dark   { color: #0a0a0a; }
         .group:hover .group-hover\:bg-accent   { background-color: #d6a249; }
       </style>
       {# Animation marquee #}
@@ -918,11 +918,11 @@
     Aller au contenu
 </a>
 <div id="top-marquee-bar"
-     class="border-b border-white/5 bg-[#16120e]/95 backdrop-blur-sm"
+     class="border-b border-white/5 bg-[#0a0a0a]/95 backdrop-blur-sm"
      style="height: var(--marquee-h);">
 
-  <div class="absolute top-0 left-0 w-20 h-full bg-gradient-to-r from-[#16120e] to-transparent z-10 pointer-events-none"></div>
-  <div class="absolute top-0 right-0 w-20 h-full bg-gradient-to-l from-[#16120e] to-transparent z-10 pointer-events-none"></div>
+  <div class="absolute top-0 left-0 w-20 h-full bg-gradient-to-r from-[#0a0a0a] to-transparent z-10 pointer-events-none"></div>
+  <div class="absolute top-0 right-0 w-20 h-full bg-gradient-to-l from-[#0a0a0a] to-transparent z-10 pointer-events-none"></div>
 
   <div class="flex h-full items-center overflow-hidden">
     <div class="flex w-max animate-infinite-scroll hover:pause">
@@ -951,7 +951,7 @@
         <div class="w-px h-6 bg-white/10 shrink-0"></div>
         <div class="flex items-center gap-2.5">
           <div class="p-1.5 bg-ocre-500/10 rounded-lg text-ocre-400">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-8.3h6l-.25-1.84h0z"/></svg>
+            {% icon "python" "w-5 h-5" %}
           </div>
           <div>
             <div class="text-sm font-bold text-white leading-none">Python</div>
@@ -960,8 +960,8 @@
         </div>
         <div class="w-px h-6 bg-white/10 shrink-0"></div>
         <div class="flex items-center gap-2.5">
-          <div class="p-1.5 bg-ocre-900/20 rounded-lg text-ocre-500">
-            <span class="font-bold text-base leading-none px-0.5">dj</span>
+          <div class="p-1.5 bg-ocre-500/10 rounded-lg text-ocre-400">
+            {% icon "django" "w-5 h-5" %}
           </div>
           <div>
             <div class="text-sm font-bold text-white leading-none">Django</div>
@@ -971,7 +971,7 @@
         <div class="w-px h-6 bg-white/10 shrink-0"></div>
         <div class="flex items-center gap-2.5">
           <div class="p-1.5 bg-ocre-500/10 rounded-lg text-ocre-400">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+            {% icon "webhook" "w-5 h-5" %}
           </div>
           <div>
             <div class="text-sm font-bold text-white leading-none">API</div>
@@ -981,7 +981,7 @@
         <div class="w-px h-6 bg-white/10 shrink-0"></div>
         <div class="flex items-center gap-2.5">
           <div class="p-1.5 bg-ocre-400/10 rounded-lg text-ocre-300">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path></svg>
+            {% icon "postgresql" "w-5 h-5" %}
           </div>
           <div>
             <div class="text-sm font-bold text-white leading-none">PostgreSQL</div>
@@ -991,7 +991,7 @@
         <div class="w-px h-6 bg-white/10 shrink-0"></div>
         <div class="flex items-center gap-2.5">
           <div class="p-1.5 bg-ocre-500/10 rounded-lg text-ocre-400">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+            {% icon "docker" "w-5 h-5" %}
           </div>
           <div>
             <div class="text-sm font-bold text-white leading-none">Docker</div>
@@ -1027,7 +1027,7 @@
         <div class="w-px h-6 bg-white/10 shrink-0"></div>
         <div class="flex items-center gap-2.5">
           <div class="p-1.5 bg-ocre-500/10 rounded-lg text-ocre-400">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-8.3h6l-.25-1.84h0z"/></svg>
+            {% icon "python" "w-5 h-5" %}
           </div>
           <div>
             <div class="text-sm font-bold text-white leading-none">Python</div>
@@ -1036,8 +1036,8 @@
         </div>
         <div class="w-px h-6 bg-white/10 shrink-0"></div>
         <div class="flex items-center gap-2.5">
-          <div class="p-1.5 bg-ocre-900/20 rounded-lg text-ocre-500">
-            <span class="font-bold text-base leading-none px-0.5">dj</span>
+          <div class="p-1.5 bg-ocre-500/10 rounded-lg text-ocre-400">
+            {% icon "django" "w-5 h-5" %}
           </div>
           <div>
             <div class="text-sm font-bold text-white leading-none">Django</div>
@@ -1047,7 +1047,7 @@
         <div class="w-px h-6 bg-white/10 shrink-0"></div>
         <div class="flex items-center gap-2.5">
           <div class="p-1.5 bg-ocre-500/10 rounded-lg text-ocre-400">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+            {% icon "webhook" "w-5 h-5" %}
           </div>
           <div>
             <div class="text-sm font-bold text-white leading-none">API</div>
@@ -1057,7 +1057,7 @@
         <div class="w-px h-6 bg-white/10 shrink-0"></div>
         <div class="flex items-center gap-2.5">
           <div class="p-1.5 bg-ocre-400/10 rounded-lg text-ocre-300">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path></svg>
+            {% icon "postgresql" "w-5 h-5" %}
           </div>
           <div>
             <div class="text-sm font-bold text-white leading-none">PostgreSQL</div>
@@ -1067,7 +1067,7 @@
         <div class="w-px h-6 bg-white/10 shrink-0"></div>
         <div class="flex items-center gap-2.5">
           <div class="p-1.5 bg-ocre-500/10 rounded-lg text-ocre-400">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+            {% icon "docker" "w-5 h-5" %}
           </div>
           <div>
             <div class="text-sm font-bold text-white leading-none">Docker</div>
@@ -1187,7 +1187,7 @@
       <a href="{% url 'contact' %}"
          class="flex items-center gap-2 px-5 py-2.5 text-sm font-display font-bold text-dark bg-accent rounded-xl
                 hover:bg-white hover:text-dark focus:bg-white focus:text-dark
-                focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#16120e]
+                focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#0a0a0a]
                 hover:scale-105 hover:shadow-lg hover:shadow-white/20
                 transition-all duration-200 group">
         <span>Contactez-Nous</span>
@@ -1350,7 +1350,7 @@
                 hover:-translate-y-0.5
                 hover:shadow-[0_18px_50px_-25px_rgba(214,162,73,0.45)]
                 hover:ring-1 hover:ring-accent/40
-                focus:outline-none focus:ring-2 focus:ring-accent/50 focus:ring-offset-2 focus:ring-offset-[#16120e]
+                focus:outline-none focus:ring-2 focus:ring-accent/50 focus:ring-offset-2 focus:ring-offset-[#0a0a0a]
                 active:translate-y-0 active:scale-95 transition-all">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -1420,13 +1420,13 @@
 
   {# Background décoratif #}
   <div aria-hidden="true" class="pointer-events-none">
-    <div class="fixed inset-0 -z-20 bg-[#16120e]"></div>
+    <div class="fixed inset-0 -z-20 bg-[#0a0a0a]"></div>
     <div class="fixed inset-0 -z-10 mix-blend-screen">
       <div class="absolute -top-24 -left-24 h-[820px] w-[820px]
-                  rounded-full bg-ocre-500/5 blur-[140px]
+                  rounded-full bg-white/[0.03] blur-[140px]
                   transform-gpu will-change-transform"></div>
       <div class="absolute -bottom-24 -right-24 h-[640px] w-[640px]
-                  rounded-full bg-ocre-500/5 blur-[120px]
+                  rounded-full bg-white/[0.03] blur-[120px]
                   transform-gpu will-change-transform"></div>
     </div>
   </div>
@@ -1442,7 +1442,7 @@
                     {% if message.tags == 'success' %} bg-green-950/30 border-l-4 border-l-green-500
                     {% elif message.tags == 'error' %}  bg-red-950/30 border-l-4 border-l-red-500
                     {% elif message.tags == 'warning' %}bg-yellow-950/30 border-l-4 border-l-yellow-500
-                    {% else %}                          bg-[#241e18]/80 border-l-4 border-l-ocre-500 {% endif %}">
+                    {% else %}                          bg-[#1c1c1c]/80 border-l-4 border-l-ocre-500 {% endif %}">
           <div class="shrink-0 mt-0.5">
             {% if message.tags == 'success' %}
               <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
@@ -1471,10 +1471,10 @@
 {# ====================================================================== #}
 {# FOOTER                                                                  #}
 {# ====================================================================== #}
-<footer class="relative mt-32 bg-[#0f0c09] border-t border-white/5 overflow-hidden" aria-label="Pied de page">
+<footer class="relative mt-32 bg-[#050505] border-t border-white/5 overflow-hidden" aria-label="Pied de page">
 
   <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-3xl h-[1px] bg-gradient-to-r from-transparent via-accent/50 to-transparent"></div>
-  <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[500px] h-[200px] bg-accent/5 blur-[80px] rounded-full pointer-events-none"></div>
+  <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[500px] h-[200px] bg-white/[0.03] blur-[80px] rounded-full pointer-events-none"></div>
 
   <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-14 md:pt-24 pb-8 relative z-10">
 
@@ -1775,7 +1775,7 @@
 {# ====================================================================== #}
 <div id="cookie-banner" class="fixed bottom-0 inset-x-0 z-[9999] transition-transform duration-500" style="transform: translateY(100%);" role="dialog" aria-label="Consentement cookies">
   <div class="max-w-5xl mx-auto px-4 pb-4">
-    <div class="bg-[#1f1a15] border border-white/10 rounded-2xl p-5 md:p-6 shadow-2xl shadow-black/60 backdrop-blur-xl flex flex-col md:flex-row items-start md:items-center gap-4 md:gap-6">
+    <div class="bg-[#141414] border border-white/10 rounded-2xl p-5 md:p-6 shadow-2xl shadow-black/60 backdrop-blur-xl flex flex-col md:flex-row items-start md:items-center gap-4 md:gap-6">
       <div class="flex-1 min-w-0">
         <p class="text-sm text-gray-300 leading-relaxed">
           Nous utilisons des cookies pour mesurer l'audience et améliorer votre expérience.

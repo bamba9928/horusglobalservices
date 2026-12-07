@@ -5,13 +5,13 @@
 {% block robots %}noindex{% endblock %}
 
 {% block content %}
-<section class="relative min-h-[calc(100vh-var(--header-h,0px))] overflow-hidden bg-[#16120e]">
+<section class="relative min-h-[calc(100vh-var(--header-h,0px))] overflow-hidden bg-[#0a0a0a]">
   {# Background grid #}
   <div class="absolute inset-0 -z-10"></div>
 
   {# Halos #}
-  <div class="absolute -top-24 left-1/4 h-[520px] w-[520px] rounded-full bg-ocre-500/5 blur-[120px] -z-10"></div>
-  <div class="absolute -bottom-32 right-1/4 h-[520px] w-[520px] rounded-full bg-ocre-500/5 blur-[120px] -z-10"></div>
+  <div class="absolute -top-24 left-1/4 h-[520px] w-[520px] rounded-full bg-white/[0.03] blur-[120px] -z-10"></div>
+  <div class="absolute -bottom-32 right-1/4 h-[520px] w-[520px] rounded-full bg-white/[0.03] blur-[120px] -z-10"></div>
 
   <div class="mx-auto max-w-5xl px-6 py-16 sm:py-20">
     <div class="flex min-h-[70vh] flex-col items-center justify-center text-center">
@@ -58,7 +58,7 @@
               type="search"
               name="q"
               placeholder="Ex: API Django, portfolio, SEO…"
-              class="w-full rounded-xl bg-[#1c1713] border border-white/10 px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-ocre-400/40"
+              class="w-full rounded-xl bg-[#121212] border border-white/10 px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-ocre-400/40"
             />
             <button
               type="submit"
