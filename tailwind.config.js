@@ -24,7 +24,8 @@ export default {
         card: "#141414",
         border: "#262626",
         muted: "#a3a3a3",
-        accent: "#d6a249",
+        accent: "#e5e5e5",
+        logo: "#d6a249",
       },
       fontFamily: {
         display: ["Plus Jakarta Sans", "sans-serif"],

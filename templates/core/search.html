@@ -22,12 +22,12 @@
                 name="q"
                 value="{{ query }}"
                 placeholder="Ex: Django, API, DevOps, portfolio..."
-                class="w-full rounded-xl bg-[#141414] border border-white/10 px-5 py-3.5 text-white placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-ocre-400/40"
+                class="w-full rounded-xl bg-[#141414] border border-white/10 px-5 py-3.5 text-white placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-gray-200/40"
                 autofocus
             />
             <button
                 type="submit"
-                class="shrink-0 rounded-xl bg-ocre-400 px-6 py-3.5 text-dark font-semibold hover:bg-ocre-300 focus:outline-none focus:ring-2 focus:ring-ocre-400/60 transition-colors">
+                class="shrink-0 rounded-xl bg-gray-200 px-6 py-3.5 text-dark font-semibold hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200/60 transition-colors">
                 Rechercher
             </button>
         </form>
@@ -43,7 +43,7 @@
             {% if articles %}
             <div class="mb-16">
                 <h2 class="text-2xl font-bold text-white mb-8 font-display flex items-center gap-3">
-                    <svg class="w-6 h-6 text-ocre-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                    <svg class="w-6 h-6 text-gray-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
                     Articles
                     <span class="text-sm font-normal text-gray-500">({{ articles|length }} resultat{{ articles|length|pluralize }})</span>
                 </h2>
@@ -56,7 +56,7 @@
                         </div>
                         {% endif %}
                         <p class="text-xs text-gray-500 mb-2">{{ article.created_at|date:"d M Y" }}</p>
-                        <h3 class="text-lg font-bold text-white group-hover:text-ocre-400 transition-colors">{{ article.title|sans_emoji }}</h3>
+                        <h3 class="text-lg font-bold text-white group-hover:text-gray-200 transition-colors">{{ article.title|sans_emoji }}</h3>
                         <p class="text-sm text-gray-400 mt-2 line-clamp-2">{{ article.summary|sans_emoji }}</p>
                     </a>
                     {% endfor %}
@@ -68,7 +68,7 @@
             {% if projects %}
             <div>
                 <h2 class="text-2xl font-bold text-white mb-8 font-display flex items-center gap-3">
-                    <svg class="w-6 h-6 text-ocre-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                    <svg class="w-6 h-6 text-gray-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
                     Projets
                     <span class="text-sm font-normal text-gray-500">({{ projects|length }} resultat{{ projects|length|pluralize }})</span>
                 </h2>
@@ -80,7 +80,7 @@
                             <img src="{{ project.image.url }}" alt="{{ project.title|sans_emoji }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
                         </div>
                         {% endif %}
-                        <h3 class="text-lg font-bold text-white group-hover:text-ocre-400 transition-colors">{{ project.title|sans_emoji }}</h3>
+                        <h3 class="text-lg font-bold text-white group-hover:text-gray-200 transition-colors">{{ project.title|sans_emoji }}</h3>
                         <p class="text-sm text-gray-400 mt-2 line-clamp-2">{{ project.description|sans_emoji }}</p>
                         <div class="flex flex-wrap gap-1.5 mt-3">
                             {% for tech in project.get_tech_list %}

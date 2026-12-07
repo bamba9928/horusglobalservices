@@ -16,7 +16,7 @@
   <div class="mx-auto max-w-5xl px-6 py-16 sm:py-20">
     <div class="flex min-h-[70vh] flex-col items-center justify-center text-center">
       <div class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-white/80">
-        <span class="inline-block h-2 w-2 rounded-full bg-ocre-400"></span>
+        <span class="inline-block h-2 w-2 rounded-full bg-gray-200"></span>
         Erreur 404 — ressource introuvable
       </div>
 
@@ -35,7 +35,7 @@
 
       <div class="mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4">
         <a href="{% url 'home' %}"
-           class="inline-flex items-center justify-center rounded-xl bg-ocre-400 px-6 py-3 text-dark font-semibold shadow-lg shadow-ocre-500/20 hover:bg-ocre-300 focus:outline-none focus:ring-2 focus:ring-ocre-400/60">
+           class="inline-flex items-center justify-center rounded-xl bg-gray-200 px-6 py-3 text-dark font-semibold shadow-lg shadow-gray-300/20 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200/60">
           Retour à l’accueil
         </a>
 
@@ -58,7 +58,7 @@
               type="search"
               name="q"
               placeholder="Ex: API Django, portfolio, SEO…"
-              class="w-full rounded-xl bg-[#121212] border border-white/10 px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-ocre-400/40"
+              class="w-full rounded-xl bg-[#121212] border border-white/10 px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-gray-200/40"
             />
             <button
               type="submit"
@@ -68,11 +68,11 @@
           </form>
 
           <div class="mt-4 flex flex-wrap gap-2">
-            <a href="{% url 'contact' %}" class="text-sm text-ocre-300 hover:text-ocre-200">Contact</a>
+            <a href="{% url 'contact' %}" class="text-sm text-gray-100 hover:text-gray-100">Contact</a>
             <span class="text-white/30">•</span>
-            <a href="{% url 'services' %}" class="text-sm text-ocre-300 hover:text-ocre-200">Services</a>
+            <a href="{% url 'services' %}" class="text-sm text-gray-100 hover:text-gray-100">Services</a>
             <span class="text-white/30">•</span>
-            <a href="{% url 'services' %}" class="text-sm text-ocre-300 hover:text-ocre-200">Nos services</a>
+            <a href="{% url 'services' %}" class="text-sm text-gray-100 hover:text-gray-100">Nos services</a>
           </div>
         </div>
 
