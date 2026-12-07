@@ -88,11 +88,11 @@
             <div class="bg-[#111114] border border-white/5 p-8 md:p-10 rounded-3xl shadow-2xl relative overflow-hidden">
                 <div class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-3xl pointer-events-none -mr-16 -mt-16"></div>
 
-                <form method="post" action="{% url 'contact' %}" class="space-y-6 relative z-10">
+                <form method="post" action="{% url 'contact' %}" class="space-y-6 relative z-10" id="contact-form" data-form-token="{{ form.form_token }}">
                     {% csrf_token %}
 
-                    {# Champs cachés anti-spam (honeypot + timestamp) #}
-                    {{ form.form_started_at }}
+                    {# Champs cachés anti-spam : honeypot + jeton signé, rempli par le script en bas de page #}
+                    <input type="hidden" name="form_started_at" value="">
                     <div class="hidden" aria-hidden="true">
                         {{ form.website }}
                     </div>
@@ -171,6 +171,10 @@
                         {% endif %}
                     </div>
 
+                    {% if form.turnstile_site_key %}
+                        <div class="cf-turnstile" data-sitekey="{{ form.turnstile_site_key }}" data-theme="dark" data-language="fr"></div>
+                    {% endif %}
+
                     <button type="submit" class="w-full py-4 {% if is_audit_request %}bg-red-500 hover:bg-red-600 text-white{% else %}bg-white hover:bg-emerald-400 text-black{% endif %} font-bold text-lg rounded-xl transition-all transform hover:-translate-y-1 shadow-lg flex items-center justify-center gap-3">
                         <span>{% if is_audit_request %}Lancer l'audit prioritaire{% else %}Envoyer ma demande{% endif %}</span>
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
@@ -186,11 +190,15 @@
     </div>
 </section>
 
+{% if form.turnstile_site_key %}
+<script nonce="{{ csp_nonce }}" src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+{% endif %}
 <script nonce="{{ csp_nonce }}">
 document.addEventListener("DOMContentLoaded", function () {
-    const tsField = document.querySelector('input[name="form_started_at"]');
-    if (tsField) {
-        tsField.value = (Date.now() / 1000).toString();
+    const form = document.getElementById("contact-form");
+    const tokenField = form && form.querySelector('input[name="form_started_at"]');
+    if (tokenField) {
+        tokenField.value = form.dataset.formToken;
     }
 });
 </script>
