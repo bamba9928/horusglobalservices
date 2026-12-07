@@ -1,3 +1,5 @@
+import re
+
 from django.db import models
 from django.utils import timezone
 from django.utils.text import slugify
@@ -109,6 +111,17 @@ class Project(models.Model):
 
     def get_tech_list(self):
         return [tech.strip() for tech in self.technologies.split(",")]
+
+    @property
+    def lead(self):
+        """Premier paragraphe de la description (jusqu'a la premiere ligne vide).
+
+        C'est le resume du projet pour Google (meta description) et llms.txt : couper
+        la description entiere a N caracteres debordait sur le paragraphe suivant
+        (« ...depuis le telephone. Les profe… »). Le textarea de l'admin envoie des
+        fins de ligne CRLF : l'expression tolere des blancs entre les deux sauts de ligne.
+        """
+        return re.split(r"\n\s*\n", (self.description or "").strip(), maxsplit=1)[0].strip()
 
     def get_absolute_url(self):
         return reverse("project_detail", kwargs={"slug": self.slug})
