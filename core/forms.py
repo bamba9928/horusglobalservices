@@ -24,6 +24,8 @@ FORM_MIN_SECONDS = 3  # moins que ça : un humain n'a pas pu remplir le formulai
 FORM_MAX_AGE = 6 * 3600  # au-delà, la page a expiré (le formulaire réaffiché en donne un neuf)
 
 TURNSTILE_VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify"
+# Codes d'erreur dus à NOTRE configuration (clé secrète absente ou fausse), pas au visiteur
+TURNSTILE_CONFIG_ERRORS = {"missing-input-secret", "invalid-input-secret"}
 
 
 def make_form_token(started_at=None):
@@ -38,9 +40,13 @@ def turnstile_enabled():
 def verify_turnstile(token, remote_ip=""):
     """Vérifie un jeton Cloudflare Turnstile auprès de Cloudflare.
 
-    Renvoie True / False ; None si Cloudflare n'a pas pu répondre (le formulaire
-    passe alors, les autres filtres restant actifs : un visiteur ne peut pas
-    provoquer cette panne, et on ne perd pas un vrai client pendant un incident).
+    Renvoie True / False ; None si la vérification n'a pas pu se faire : Cloudflare
+    injoignable ou en erreur 5xx, ou clé secrète refusée (erreur de configuration).
+    Le formulaire passe alors, les autres filtres restant actifs : un visiteur ne
+    peut provoquer aucun de ces cas, et on ne perd pas un vrai client.
+
+    Cloudflare répond en HTTP 400 à certains refus : une 400 avec un corps JSON est
+    une vraie réponse (souvent un refus), surtout pas une panne.
     """
     payload = {"secret": settings.TURNSTILE_SECRET_KEY, "response": token}
     if remote_ip:
@@ -49,8 +55,24 @@ def verify_turnstile(token, remote_ip=""):
     try:
         with urllib.request.urlopen(TURNSTILE_VERIFY_URL, data=data, timeout=5) as resp:
             result = json.load(resp)
+    except urllib.error.HTTPError as exc:
+        try:
+            result = json.load(exc)
+        except ValueError:
+            result = None
+        if exc.code >= 500 or not isinstance(result, dict):
+            logger.error("Turnstile en erreur HTTP %s, formulaire accepté sans captcha", exc.code)
+            return None
     except (urllib.error.URLError, TimeoutError, ValueError) as exc:
         logger.error("Turnstile injoignable, formulaire accepté sans captcha : %s", exc)
+        return None
+    codes = set(result.get("error-codes") or [])
+    if codes & TURNSTILE_CONFIG_ERRORS:
+        logger.error(
+            "Clé secrète Turnstile refusée par Cloudflare (%s) : corriger TURNSTILE_SECRET_KEY "
+            "dans .env. Formulaire accepté sans captcha en attendant.",
+            sorted(codes),
+        )
         return None
     if not result.get("success"):
         logger.info("Turnstile refusé : %s", result.get("error-codes"))

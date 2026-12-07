@@ -41,6 +41,7 @@ TEMPLATES_DIR = Path(settings.BASE_DIR) / "templates"
 # Le formulaire de contact limite chaque IP a 5 envois par heure via le cache. Avec le
 # FileBasedCache de la config, ce compteur survivait entre deux executions des tests
 # (le 6e passage de la journee echouait) : cache en memoire, vide a chaque test.
+TURNSTILE_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify"
 LOCMEM_CACHE = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
 
 
@@ -312,6 +313,43 @@ class ContactTurnstileTests(TestCase):
 
         with patch("core.forms.urllib.request.urlopen", side_effect=URLError("down")):
             self.assertIsNone(verify_turnstile("tok"))
+
+    def test_http_400_is_an_answer_not_an_outage(self):
+        # Constaté en prod le 2026-12-07 : Cloudflare répond HTTP 400 + JSON à un refus.
+        # HTTPError hérite de URLError : traitée comme une panne, elle laissait tout passer.
+        from urllib.error import HTTPError
+
+        from .forms import verify_turnstile
+
+        def http_error(code, body):
+            raw = body if isinstance(body, bytes) else json.dumps(body).encode()
+            error = HTTPError(TURNSTILE_URL, code, "erreur", {}, BytesIO(raw))
+            return patch("core.forms.urllib.request.urlopen", side_effect=error)
+
+        with http_error(400, {"success": False, "error-codes": ["invalid-input-response"]}):
+            self.assertIs(verify_turnstile("jeton-forge"), False)
+        with http_error(400, {"success": False, "error-codes": ["timeout-or-duplicate"]}):
+            self.assertIs(verify_turnstile("jeton-rejoue"), False)
+
+        # Clé secrète fausse : notre erreur de configuration, pas celle du visiteur
+        with http_error(400, {"success": False, "error-codes": ["invalid-input-secret"]}), \
+                self.assertLogs("core.forms", level="ERROR") as logs:
+            self.assertIsNone(verify_turnstile("tok"))
+        self.assertIn("TURNSTILE_SECRET_KEY", logs.output[0])
+
+        # Vraie panne côté Cloudflare
+        with http_error(502, b"<html>Bad gateway</html>"):
+            self.assertIsNone(verify_turnstile("tok"))
+
+    def test_forged_captcha_is_rejected_when_cloudflare_answers_400(self):
+        from urllib.error import HTTPError
+
+        body = json.dumps({"success": False, "error-codes": ["invalid-input-response"]}).encode()
+        error = HTTPError(TURNSTILE_URL, 400, "Bad Request", {}, BytesIO(body))
+        with patch("core.forms.urllib.request.urlopen", side_effect=error):
+            self._post(**{"cf-turnstile-response": "jeton-forge"})
+        self.assertEqual(Contact.objects.count(), 0)
+
 
 class TemplateSanityTests(SimpleTestCase):
     def test_no_multiline_django_comments(self):
