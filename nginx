@@ -87,6 +87,13 @@ server {
         alias /var/www/horusglobalservices/horusglobalservices/staticfiles/;
         expires 30d;
         add_header Cache-Control "public, max-age=2592000, immutable";
+        # Un add_header dans une location annule TOUS ceux du bloc server (heritage nginx) :
+        # on repete donc ici les en-tetes utiles aux fichiers. CSP « sandbox » : un fichier
+        # ouvert directement (image, SVG, HTML depose par erreur) ne peut executer aucun
+        # script ; elle n'a aucun effet sur les CSS/JS/images charges par les pages.
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header Strict-Transport-Security "max-age=31536000; includeSubDomains; preload" always;
+        add_header Content-Security-Policy "default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-ancestors 'none'; sandbox" always;
     }
 
     # Fichiers media
@@ -94,6 +101,13 @@ server {
         alias /var/www/horusglobalservices/horusglobalservices/media/;
         expires 7d;
         add_header Cache-Control "public, max-age=604800";
+        # Un add_header dans une location annule TOUS ceux du bloc server (heritage nginx) :
+        # on repete donc ici les en-tetes utiles aux fichiers. CSP « sandbox » : un fichier
+        # ouvert directement (image, SVG, HTML depose par erreur) ne peut executer aucun
+        # script ; elle n'a aucun effet sur les CSS/JS/images charges par les pages.
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header Strict-Transport-Security "max-age=31536000; includeSubDomains; preload" always;
+        add_header Content-Security-Policy "default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-ancestors 'none'; sandbox" always;
     }
 
     # Bloquer fichiers caches (.env, .git, etc.)
@@ -108,6 +122,18 @@ server {
     # ce fichier) ne croit CF-Connecting-IP que pour les adresses Cloudflare,
     # donc $remote_addr est la vraie IP. proxy_params la passe dans X-Real-IP,
     # que lit core.forms.get_client_ip. X-Forwarded-For, lui, reste falsifiable.
+    # Connexion admin : 30 essais/min par IP (rafale 20), puis 429 (zone « login » de
+    # /etc/nginx/conf.d/10-limite-login.conf). La cle est $remote_addr, donc la vraie IP
+    # du visiteur grace a cloudflare-realip.conf : seule protection efficace ici, car un
+    # bannissement fail2ban au pare-feu ne voit que les IP de Cloudflare.
+    location = /admin-horus/login/ {
+        limit_req zone=login burst=20 nodelay;
+        include proxy_params;
+        proxy_pass http://unix:/var/www/horusglobalservices/horusglobalservices/horus.sock;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_redirect off;
+    }
+
     location / {
         include proxy_params;
         proxy_pass http://unix:/var/www/horusglobalservices/horusglobalservices/horus.sock;

@@ -1555,3 +1555,66 @@ class DarkThemeAndIconsTests(TestCase):
         html = self.client.get(reverse("home")).content.decode()
         self.assertIn("shadow-logo/20", html)
         self.assertNotIn("#d6a249", html)  # l'or vient de la CSS (shadow-logo), pas de la page
+
+
+class SecurityHardeningTests(SimpleTestCase):
+    """Audit de securite du 2026-12-14 (H1, B1, B2)."""
+
+    NGINX = Path(settings.BASE_DIR) / "nginx"
+
+    def _locations(self):
+        """{prefixe de location: corps} du fichier nginx du depot (copie du serveur)."""
+        text = self.NGINX.read_text(encoding="utf-8")
+        return dict(re.findall(r"^\s*location\s+([^{]+?)\s*\{(.*?)^\s*\}", text, re.M | re.S))
+
+    def test_admin_login_is_rate_limited_by_nginx(self):
+        body = self._locations().get("= /admin-horus/login/")
+        self.assertIsNotNone(body, "location = /admin-horus/login/ absente du fichier nginx")
+        self.assertIn("limit_req zone=login", body)
+        self.assertIn("proxy_pass http://unix:", body)
+        self.assertIn("include proxy_params;", body)
+        # Le chemin doit rester celui de l'admin Django, sinon la limite ne protege plus rien.
+        self.assertEqual(reverse("admin:login"), "/admin-horus/login/")
+
+    def test_locations_with_add_header_keep_security_headers(self):
+        # Un add_header dans une location annule ceux du bloc server : chaque location qui
+        # en pose doit repeter nosniff, HSTS et une CSP.
+        checked = 0
+        for prefix, body in self._locations().items():
+            if "add_header" not in body:
+                continue
+            checked += 1
+            with self.subTest(location=prefix):
+                self.assertIn('X-Content-Type-Options "nosniff" always', body)
+                self.assertIn("Strict-Transport-Security", body)
+                self.assertIn("Content-Security-Policy", body)
+        self.assertGreaterEqual(checked, 2)
+
+    def test_admin_passwords_need_12_characters(self):
+        from django.contrib.auth.password_validation import validate_password
+        from django.core.exceptions import ValidationError
+
+        with self.assertRaises(ValidationError):
+            validate_password("Kq7#vLp2!x")  # 10 caracteres
+        validate_password("Kq7#vLp2!xWm9$")
+
+    def test_prod_settings_ignore_x_forwarded_host(self):
+        import os
+        import subprocess
+
+        env = {
+            **os.environ,
+            "ENV": "prod",
+            "DEBUG": "False",
+            "DJANGO_SECRET_KEY": "test-only-" + "x" * 50,
+            "DB_ENGINE": "django.db.backends.sqlite3",
+        }
+        code = (
+            "import config.settings as s; "
+            "print(s.IS_PROD, getattr(s, 'USE_X_FORWARDED_HOST', False))"
+        )
+        out = subprocess.run(
+            [sys.executable, "-c", code], cwd=settings.BASE_DIR, env=env,
+            capture_output=True, text=True, check=True,
+        ).stdout.split()
+        self.assertEqual(out, ["True", "False"])
