@@ -1618,3 +1618,40 @@ class SecurityHardeningTests(SimpleTestCase):
             capture_output=True, text=True, check=True,
         ).stdout.split()
         self.assertEqual(out, ["True", "False"])
+
+
+class SentrySettingsTests(TestCase):
+    """Sentry : inactif sans SENTRY_DSN, et jamais de données personnelles."""
+
+    CODE = (
+        "import json, sentry_sdk, config.settings as s; "
+        "c = sentry_sdk.get_client(); o = c.options if c.is_active() else {}; "
+        "print(json.dumps([c.is_active(), o.get('send_default_pii'), "
+        "o.get('include_local_variables'), o.get('environment'), "
+        "o.get('max_request_body_size')]))"
+    )
+
+    def run_settings(self, **extra):
+        import os
+        import subprocess
+
+        env = {k: v for k, v in os.environ.items() if not k.startswith("SENTRY_")}
+        env.update(DJANGO_SECRET_KEY="test-only-" + "x" * 50, **extra)
+        out = subprocess.run(
+            [sys.executable, "-c", self.CODE], cwd=settings.BASE_DIR, env=env,
+            capture_output=True, text=True, check=True,
+        ).stdout.strip().splitlines()[-1]
+        return json.loads(out)
+
+    def test_inactive_without_dsn(self):
+        self.assertEqual(self.run_settings(SENTRY_DSN="")[0], False)
+
+    def test_active_without_pii_with_dsn(self):
+        active, pii, local_vars, environment, body = self.run_settings(
+            SENTRY_DSN="https://cle-test@o0.ingest.de.sentry.io/0"
+        )
+        self.assertTrue(active)
+        self.assertIs(pii, False)
+        self.assertIs(local_vars, False)
+        self.assertEqual(environment, "production")
+        self.assertEqual(body, "never")
