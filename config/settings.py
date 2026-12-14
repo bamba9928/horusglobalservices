@@ -206,7 +206,8 @@ SITE_ID = env_int("SITE_ID", "1")
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
-    {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
+    # 12 caracteres : la page de connexion admin est publique.
+    {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator", "OPTIONS": {"min_length": 12}},
     {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
@@ -316,7 +317,8 @@ LOGGING = {
 # Security (prod only) — config (sans débats)
 # ------------------------------------------------------------
 if IS_PROD:
-    USE_X_FORWARDED_HOST = True
+    # Pas de USE_X_FORWARDED_HOST : nginx transmet deja Host, et ne reecrit pas
+    # X-Forwarded-Host (proxy_params) : Django prendrait la valeur choisie par le visiteur.
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
     SECURE_SSL_REDIRECT = True
 
