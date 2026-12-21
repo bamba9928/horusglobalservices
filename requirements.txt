@@ -10,7 +10,7 @@ pillow==13.0.0
 psycopg==3.3.9
 psycopg-binary==3.3.9
 python-dotenv==1.2.4
-sentry-sdk[django]==2.78.0
+sentry-sdk[django]==3.1.0
 sqlparse==0.6.1
 tzdata==2026.6
 urllib3==2.8.0
