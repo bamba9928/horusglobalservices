@@ -3,12 +3,12 @@ certifi==2026.11.20
 Django==6.1.4
 django-ckeditor-5==0.2.20
 django-resized==1.0.3
-django-unfold==0.111.0
+django-unfold==0.112.0
 gunicorn==27.0.1
 packaging==26.4
 pillow==13.0.0
-psycopg==3.3.9
-psycopg-binary==3.3.9
+psycopg==3.3.10
+psycopg-binary==3.3.10
 python-dotenv==1.2.4
 sentry-sdk[django]==2.78.0
 sqlparse==0.6.1
